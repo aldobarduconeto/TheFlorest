@@ -41,10 +41,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
 
       - name: Instalar Dependências
-        run: npm ci || npm install
+        run: npm install
 
       - name: Compilar Binário Nativo Desktop
         run: ${{ matrix.build_script }}
@@ -93,10 +92,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
 
       - name: Instalar Dependências
-        run: npm ci || npm install
+        run: npm install
 
       - name: Inicializar e Sincronizar Capacitor Android
         run: |
