@@ -23,15 +23,12 @@ jobs:
           - os: windows-latest
             os_name: Windows
             build_script: npm run build:win
-            output_file: A-FLORESTA-EXE-Windows-x64.zip
           - os: ubuntu-latest
             os_name: Linux
             build_script: npm run build:linux
-            output_file: A-FLORESTA-EXE-Linux-x64.tar.gz
           - os: macos-latest
             os_name: macOS
             build_script: npm run build:mac
-            output_file: A-FLORESTA-EXE-macOS.zip
 
     steps:
       - name: Checkout do Código
@@ -48,27 +45,95 @@ jobs:
       - name: Compilar Binário Nativo Desktop
         run: ${{ matrix.build_script }}
 
-      - name: Empacotar Artefato (Windows)
+      - name: Empacotar Artefatos (Windows - Inno Setup & Zip)
         if: matrix.os == 'windows-latest'
         shell: pwsh
         run: |
-          Compress-Archive -Path dist/win/* -DestinationPath ${{ matrix.output_file }} -Force
+          choco install innosetup -y --no-progress
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            $iscc = (Get-Command ISCC.exe -ErrorAction SilentlyContinue).Source
+          }
+          & $iscc installer.iss
+          Compress-Archive -Path dist/win/* -DestinationPath A-FLORESTA-EXE-Windows-x64.zip -Force
 
-      - name: Empacotar Artefato (Linux)
+      - name: Empacotar Artefatos (Linux - DEB & Tar.gz)
         if: matrix.os == 'ubuntu-latest'
         run: |
-          tar -czvf ${{ matrix.output_file }} -C dist/linux .
+          mkdir -p deb-pkg/opt/a-floresta-exe
+          mkdir -p deb-pkg/usr/bin
+          mkdir -p deb-pkg/usr/share/applications
+          mkdir -p deb-pkg/usr/share/icons/hicolor/512x512/apps
+          mkdir -p deb-pkg/DEBIAN
 
-      - name: Empacotar Artefato (macOS)
+          cp -r dist/linux/A-FLORESTA-EXE-linux-x64/* deb-pkg/opt/a-floresta-exe/
+          chmod +x deb-pkg/opt/a-floresta-exe/A-FLORESTA-EXE
+          ln -s /opt/a-floresta-exe/A-FLORESTA-EXE deb-pkg/usr/bin/a-floresta-exe
+          cp icon.png deb-pkg/usr/share/icons/hicolor/512x512/apps/a-floresta-exe.png
+
+          cat << 'EOF' > deb-pkg/usr/share/applications/a-floresta-exe.desktop
+          [Desktop Entry]
+          Name=A FLORESTA.EXE
+          Comment=A FLORESTA.EXE - Simulação MVC Realista Fullscreen & Creepypasta
+          Exec=/opt/a-floresta-exe/A-FLORESTA-EXE %U
+          Icon=a-floresta-exe
+          Terminal=false
+          Type=Application
+          Categories=Game;
+          EOF
+
+          cat << 'EOF' > deb-pkg/DEBIAN/control
+          Package: a-floresta-exe
+          Version: 1.0.0
+          Section: games
+          Priority: optional
+          Architecture: amd64
+          Maintainer: Avid / Sam Wilson
+          Description: A FLORESTA.EXE - Simulação MVC Realista Fullscreen & Creepypasta
+          EOF
+
+          chmod 755 deb-pkg/DEBIAN
+          chmod -R 755 deb-pkg/opt/a-floresta-exe
+          dpkg-deb --build --root-owner-group deb-pkg A-FLORESTA-EXE-Linux-x64.deb
+
+          tar -czvf A-FLORESTA-EXE-Linux-x64.tar.gz -C dist/linux .
+
+      - name: Empacotar Artefatos (macOS - DMG & Zip)
         if: matrix.os == 'macos-latest'
         run: |
-          zip -r ${{ matrix.output_file }} dist/mac
+          for app_dir in dist/mac/*; do
+            if [ -d "$app_dir" ]; then
+              folder_name=$(basename "$app_dir")
+              app_path=$(find "$app_dir" -maxdepth 1 -name "*.app" | head -n 1)
+              if [ -n "$app_path" ]; then
+                staging_dir="dmg-staging-$folder_name"
+                mkdir -p "$staging_dir"
+                cp -r "$app_path" "$staging_dir/"
+                ln -s /Applications "$staging_dir/Applications"
+                hdiutil create -volname "A FLORESTA.EXE" -srcfolder "$staging_dir" -ov -format UDZO "$folder_name.dmg"
+                rm -rf "$staging_dir"
+              fi
+            fi
+          done
 
-      - name: Fazer Upload do Artefato Desktop
+          if [ -f "A-FLORESTA-EXE-darwin-arm64.dmg" ]; then
+            cp A-FLORESTA-EXE-darwin-arm64.dmg A-FLORESTA-EXE-macOS.dmg
+          elif [ -f "A-FLORESTA-EXE-darwin-x64.dmg" ]; then
+            cp A-FLORESTA-EXE-darwin-x64.dmg A-FLORESTA-EXE-macOS.dmg
+          fi
+
+          zip -r A-FLORESTA-EXE-macOS.zip dist/mac
+
+      - name: Fazer Upload dos Artefatos Desktop
         uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.os_name }}
-          path: ${{ matrix.output_file }}
+          path: |
+            *.exe
+            *.zip
+            *.tar.gz
+            *.deb
+            *.dmg
           if-no-files-found: error
 
   # -------------------------------------------------------------
@@ -151,20 +216,18 @@ jobs:
           body: |
             ## 🌲 A FLORESTA.EXE - Lançamento Oficial Multiplataforma Nativo
 
-            Todas as versões foram compiladas exclusivamente para plataformas nativas (versão web removida do pacote de distribuição):
-
-            ### 📦 Binários Nativos Disponíveis para Download:
-            - 🪟 **Windows (x64)**: `A-FLORESTA-EXE-Windows-x64.zip` (Executável nativo `.exe`)
-            - 🐧 **Linux (x64)**: `A-FLORESTA-EXE-Linux-x64.tar.gz` (Binário nativo Linux)
-            - 🍏 **macOS (Universal / Apple Silicon & Intel)**: `A-FLORESTA-EXE-macOS.zip` (App nativo)
-            - 📱 **Android**: `A-FLORESTA-EXE-Android.apk` (Instalador nativo APK)
+            ### 📦 Instaladores e Binários Disponíveis para Download:
+            - 🪟 **Windows (Instalador)**: `A-FLORESTA-EXE-Instalador-Windows-x64.exe` (Instalador Inno Setup no Program Files)
+            - 🪟 **Windows (Portátil)**: `A-FLORESTA-EXE-Windows-x64.zip`
+            - 🐧 **Linux (Pacote DEB)**: `A-FLORESTA-EXE-Linux-x64.deb` (Instalação nativa Debian / Ubuntu / Mint em `/opt`)
+            - 🐧 **Linux (Portátil)**: `A-FLORESTA-EXE-Linux-x64.tar.gz`
+            - 🍏 **macOS (Imagem DMG)**: `A-FLORESTA-EXE-macOS.dmg` (Instalador DMG com arrastar para Applications)
+            - 🍏 **macOS (Portátil)**: `A-FLORESTA-EXE-macOS.zip`
+            - 📱 **Android (Instalador APK)**: `A-FLORESTA-EXE-Android.apk`
 
             ---
             *Compilação automatizada via GitHub Actions.*
           files: |
-            release-assets/A-FLORESTA-EXE-Windows-x64.zip
-            release-assets/A-FLORESTA-EXE-Linux-x64.tar.gz
-            release-assets/A-FLORESTA-EXE-macOS.zip
-            release-assets/A-FLORESTA-EXE-Android.apk
+            release-assets/*
           draft: false
           prerelease: false
