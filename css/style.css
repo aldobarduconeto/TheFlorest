@@ -1,0 +1,1504 @@
+/* ==========================================================================
+   A FLORESTA.EXE - Fullscreen Full-Window Layout & Retrô CRT Aesthetic
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #000000;
+  font-family: "MS Sans Serif", "Segoe UI", Tahoma, sans-serif;
+  color: #111;
+}
+
+/* Container que ocupa 100% da tela sem margens externas */
+.crt-monitor {
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Janela Retrô Principal preenchendo a tela inteira */
+.retro-window {
+  background: #c0c0c0;
+  border: none;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Barra de Título */
+.window-titlebar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  padding: 4px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.window-controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.win-btn {
+  width: 18px;
+  height: 16px;
+  background: #c0c0c0;
+  border: 1px outset #fff;
+  font-size: 10px;
+  line-height: 12px;
+  text-align: center;
+  cursor: pointer;
+  color: #000;
+  font-weight: bold;
+}
+
+.win-btn:active {
+  border-style: inset;
+}
+
+/* Barra de Menu */
+.window-menubar {
+  background: #c0c0c0;
+  border-bottom: 1px solid #808080;
+  padding: 3px 10px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.menu-item {
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+.menu-item:hover {
+  background: #000080;
+  color: #fff;
+}
+
+/* Espaço de Trabalho em Grid 100% Responsivo */
+.workspace-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 6px;
+  padding: 6px;
+  background: #d4d0c8;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 1000px) {
+  .workspace-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 280px;
+  }
+}
+
+/* Coluna do Feed e Visor da Câmera (Ocupa o máximo de espaço) */
+.viewport-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.canvas-wrapper {
+  position: relative;
+  background: #000;
+  border: 2px inset #808080;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas#viewport-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  cursor: grab;
+}
+
+canvas#viewport-canvas:active {
+  cursor: grabbing;
+}
+
+/* Efeito CRT Scanlines sutil */
+.crt-scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.2) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.02),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.02)
+  );
+  background-size: 100% 3px, 6px 100%;
+}
+
+/* HUD Superior/Inferior do Visor */
+.hud-status-bar {
+  background: #000;
+  border: 2px inset #808080;
+  color: #00ff66;
+  padding: 5px 10px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-title {
+  font-size: 10px;
+  color: #88ffaa;
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-weight: bold;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-banner-box {
+  background: #141f18;
+  color: #76e3a5;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-style: italic;
+  border: 1px solid #2b5438;
+  flex-shrink: 0;
+}
+
+/* Painel de Controles da Câmera e Tempo */
+.controls-toolbar {
+  background: #c0c0c0;
+  border: 2px groove #fff;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pan-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.speed-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.speed-label {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Botões Retrô Win95 */
+.retro-btn {
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  color: #000000;
+  font-size: 11px;
+  font-family: inherit;
+  padding: 3px 8px;
+  cursor: pointer;
+  outline: none;
+}
+
+.retro-btn:hover {
+  background: #d4d0c8;
+}
+
+.retro-btn:active, .retro-btn.active {
+  border-style: inset;
+  background: #a8a49c;
+  font-weight: bold;
+}
+
+.retro-btn-accent {
+  background: #8b0000;
+  color: #fff;
+  border-color: #ff6666 #330000 #330000 #ff6666;
+  font-weight: bold;
+}
+
+.retro-btn-accent:hover {
+  background: #a00000;
+}
+
+/* Coluna Lateral: Catálogo e Terminal */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.group-box {
+  background: #c0c0c0;
+  border: 2px groove #ffffff;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.group-box.flex-fill {
+  flex: 1;
+}
+
+.group-title {
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: -14px;
+  background: #c0c0c0;
+  padding: 0 4px;
+  align-self: flex-start;
+  color: #000080;
+}
+
+.view-mode-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.view-btn.active {
+  background: #000080 !important;
+  color: #ffffff !important;
+  font-weight: bold;
+  border-style: inset;
+}
+
+/* Barra de Busca e Filtros de Funcionários */
+.search-filter-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.retro-input {
+  background: #ffffff;
+  border: 2px inset #808080;
+  padding: 4px 6px;
+  font-family: inherit;
+  font-size: 11px;
+  outline: none;
+  width: 100%;
+}
+
+.retro-input:focus {
+  border-color: #000080;
+  background: #f8fbff;
+}
+
+.filter-tab-bar {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.filter-btn {
+  background: #d4d0c8;
+  border: 1px outset #fff;
+  font-size: 10px;
+  font-family: inherit;
+  padding: 2px 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  background: #e4e0d8;
+}
+
+.filter-btn.active {
+  background: #000080;
+  color: #fff;
+  border-style: inset;
+  font-weight: bold;
+}
+
+/* Lista de Funcionários com rolagem interna */
+.employee-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border: 2px inset #808080;
+  background: #fff;
+  padding: 4px;
+}
+
+.employee-card {
+  border: 1px solid #ccc;
+  padding: 5px;
+  background: #fdfdfd;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.emp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.emp-name {
+  font-weight: bold;
+  color: #000;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.badge {
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-weight: bold;
+}
+
+.badge-office { background: #d0e4f7; color: #003366; }
+.badge-forest { background: #d2f0d2; color: #006600; }
+.badge-returned { background: #fff0b3; color: #806000; }
+.badge-expired { background: #fcd2d2; color: #990000; }
+.badge-ascended { background: #00ffff; color: #003366; }
+
+.emp-role {
+  color: #555;
+  font-size: 10px;
+}
+
+.emp-notes {
+  color: #444;
+  font-size: 10px;
+  font-style: italic;
+}
+
+.emp-trauma {
+  color: #990000;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.emp-actions {
+  margin-top: 4px;
+  display: flex;
+  gap: 4px;
+}
+
+/* Terminal de Logs Estilo Phosphor Green */
+.terminal-box-wrapper {
+  height: 160px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-container {
+  background: #000;
+  border: 2px inset #808080;
+  padding: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  color: #33ff33;
+}
+
+.log-line {
+  line-height: 1.3;
+}
+
+.log-time {
+  color: #888888;
+}
+
+/* Rodapé Statusbar */
+.window-statusbar {
+  background: #c0c0c0;
+  border-top: 1px solid #808080;
+  padding: 3px 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #333;
+  flex-shrink: 0;
+}
+
+/* Modais Retrô */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.modal-overlay.visible {
+  display: flex;
+}
+
+.modal-content {
+  background: #c0c0c0;
+  border: 3px outset #ffffff;
+  box-shadow: 4px 4px 20px rgba(0,0,0,0.9);
+  width: 520px;
+  max-width: 92vw;
+  cursor: default;
+}
+
+.modal-body {
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-footer {
+  padding: 8px 14px;
+  background: #d4d0c8;
+  border-top: 1px solid #808080;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Badge de Filhos / Descendentes */
+.badge-child {
+  background: #2a9d8f;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-left: 4px;
+}
+
+.btn-view-expiration {
+  background: #8b0000;
+  color: #ffffff;
+  border: 1px outset #ff4d4d;
+  font-family: inherit;
+  font-size: 10px;
+  padding: 2px 6px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.btn-view-expiration:hover {
+  background: #b22222;
+}
+
+/* Laudo de Expiração Estilo Creepypasta */
+.expiration-card {
+  background: #0d0d0d;
+  color: #e0e0e0;
+  border: 1px solid #5a1818;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.expiration-speech {
+  background: #1a0808;
+  border-left: 3px solid #ff3333;
+  color: #ff9999;
+  padding: 8px 12px;
+  margin: 10px 0;
+  font-style: italic;
+  font-size: 12px;
+}
+.expiration-autopsy {
+  color: #88ff88;
+  font-size: 10px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #444;
+}
+
+/* ==========================================================================
+   BESTIÁRIO ALIENÍGENA
+   ========================================================================== */
+.bestiary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.bestiary-card {
+  background: #0f1715;
+  border: 1px solid #1e3a34;
+  border-left: 4px solid #10b981;
+  border-radius: 4px;
+  padding: 10px;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+}
+.bestiary-card.danger-extreme {
+  border-left-color: #ef4444;
+}
+.bestiary-card.danger-high {
+  border-left-color: #f59e0b;
+}
+.bestiary-card.symbiotic {
+  border-left-color: #06b6d4;
+}
+.creature-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.creature-name {
+  font-weight: bold;
+  font-size: 12px;
+  color: #a7f3d0;
+}
+.creature-danger {
+  font-size: 9px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #7f1d1d;
+  color: #fecaca;
+}
+.creature-danger.symb {
+  background: #064e3b;
+  color: #a7f3d0;
+}
+.creature-lore {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #94a3b8;
+  font-style: italic;
+}
+.creature-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  font-size: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   TERMINAL DE E-MAILS DE AVID (OUTLOOK RETRÔ)
+   ========================================================================== */
+.email-client-container {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 8px;
+  height: 420px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  font-family: 'MS Sans Serif', Tahoma, sans-serif;
+  color: #000;
+}
+.email-inbox-list {
+  background: #fff;
+  border: 1px solid #7f9db9;
+  overflow-y: auto;
+}
+.email-inbox-item {
+  padding: 8px;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+  font-size: 11px;
+}
+.email-inbox-item:hover {
+  background: #eef2f7;
+}
+.email-inbox-item.active {
+  background: #000080;
+  color: #fff;
+}
+.email-item-from {
+  font-weight: bold;
+  font-size: 10px;
+}
+.email-item-subject {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.email-item-date {
+  font-size: 9px;
+  color: #666;
+}
+.email-inbox-item.active .email-item-date {
+  color: #ccc;
+}
+.email-reader-pane {
+  background: #fff;
+  border: 1px solid #7f9db9;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  overflow-y: auto;
+}
+.email-view-header {
+  border-bottom: 2px solid #808080;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.email-view-body {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #111;
+  white-space: pre-wrap;
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   ÁRVORE GENEALÓGICA & LINHAGEM
+   ========================================================================== */
+.lineage-tree-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 8px;
+}
+.lineage-gen-block {
+  background: #0d1a15;
+  border: 1px solid #134e4a;
+  border-radius: 4px;
+  padding: 10px;
+}
+.lineage-gen-title {
+  font-weight: bold;
+  color: #34d399;
+  font-size: 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #134e4a;
+  padding-bottom: 4px;
+}
+.lineage-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 6px;
+}
+.lineage-member-card {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #115e59;
+  padding: 6px 8px;
+  border-radius: 3px;
+  font-size: 10.5px;
+  color: #ccfbf1;
+}
+.lineage-member-name {
+  font-weight: bold;
+  color: #5eead4;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+.lineage-member-parents {
+  font-size: 9px;
+  color: #99f6e4;
+}
+.lineage-trait {
+  display: inline-block;
+  background: #064e3b;
+  color: #6ee7b7;
+  font-size: 8.5px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   MILAGRES DA LENTE SAGRADA
+   ========================================================================== */
+.miracles-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 6px;
+}
+.miracle-card {
+  background: #111827;
+  border: 1px solid #374151;
+  border-left: 4px solid #f59e0b;
+  padding: 10px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.miracle-title {
+  font-weight: bold;
+  font-size: 12px;
+  color: #fde68a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.miracle-desc {
+  font-size: 10.5px;
+  color: #d1d5db;
+  line-height: 1.4;
+}
+.miracle-action-btn {
+  background: linear-gradient(180deg, #b45309, #78350f);
+  color: #fff;
+  border: 1px solid #f59e0b;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 3px;
+  margin-top: auto;
+  transition: all 0.2s;
+}
+.miracle-action-btn:hover {
+  background: linear-gradient(180deg, #d97706, #92400e);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+.miracle-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   CUTSCENES DO PREQUEL (O 50º ANDAR & O ENVIO DE AVID)
+   ========================================================================== */
+.modal-cutscene-content {
+  width: min(840px, 96vw);
+  max-width: 96vw;
+  background: #111318;
+  border: 3px outset #6b21a8;
+  box-shadow: 0 0 35px rgba(107, 33, 168, 0.6);
+  color: #e2e8f0;
+}
+
+.cutscene-modal-body {
+  padding: 10px;
+  background: #090a0f;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cutscene-scene-indicator {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 4px;
+}
+
+.cutscene-scene-dot {
+  background: #1e1b2e;
+  border: 1px solid #4c1d95;
+  color: #a78bfa;
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cutscene-scene-dot:hover {
+  background: #2e1065;
+  color: #fff;
+}
+
+.cutscene-scene-dot.active {
+  background: #581c87;
+  color: #ffd700;
+  border-color: #ffd700;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.cutscene-canvas-wrapper {
+  position: relative;
+  background: #000;
+  border: 2px inset #4a044e;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 380px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas#cutscene-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cutscene-overlay-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid #ffd700;
+  color: #ffd700;
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+.cutscene-narration-box {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid #334155;
+  border-left: 4px solid #38bdf8;
+  border-radius: 4px;
+  padding: 12px 14px;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.cutscene-speaker-tag {
+  color: #f59e0b;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 11.5px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cutscene-text-content {
+  font-family: 'Courier New', monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #e0f2fe;
+  flex-grow: 1;
+}
+
+.cutscene-type-hint {
+  font-size: 9px;
+  color: #64748b;
+  text-align: right;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.cutscene-footer {
+  background: #18181b;
+  border-top: 1px solid #3f3f46;
+}
+
+/* ==========================================================================
+   SISTEMA DE AMIZADES, RELAÇÕES & CONVERSAS COM IA GEMMA 2B
+   ========================================================================== */
+.modal-relationships-content {
+  width: min(840px, 96vw);
+  max-width: 96vw;
+  background: #181119;
+  border: 3px outset #9d174d;
+  box-shadow: 0 0 35px rgba(219, 39, 119, 0.4);
+  color: #fce7f3;
+}
+
+.relationships-modal-body {
+  padding: 12px;
+  background: #0f0a10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(88vh - 90px);
+  overflow-y: auto;
+}
+
+.colony-harmony-panel {
+  background: #261220;
+  border: 1px solid #831843;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.harmony-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.harmony-title {
+  font-weight: bold;
+  color: #f472b6;
+}
+
+.harmony-value {
+  font-weight: bold;
+  color: #34d399;
+  font-family: monospace;
+}
+
+.harmony-bar-track {
+  width: 100%;
+  height: 10px;
+  background: #371b2f;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid #500724;
+}
+
+.harmony-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ec4899, #10b981);
+  transition: width 0.5s ease;
+}
+
+.harmony-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.stat-pill {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #701a75;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 10.5px;
+}
+
+.stat-pill strong {
+  color: #fbcfe8;
+}
+
+.ai-dialogue-simulator-box {
+  background: #160e1d;
+  border: 1px solid #4a044e;
+  border-left: 4px solid #10b981;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.simulator-title {
+  font-weight: bold;
+  font-size: 11.5px;
+  color: #34d399;
+  margin-bottom: 8px;
+}
+
+.simulator-controls-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sim-select-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.retro-select {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  outline: none;
+  max-width: 170px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sim-versus-badge {
+  color: #f472b6;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.simulator-output-box {
+  margin-top: 10px;
+  background: #09060d;
+  border: 1px dashed #701a75;
+  border-radius: 4px;
+  padding: 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #fce7f3;
+  min-height: 48px;
+}
+
+.relationships-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.relationships-filter-tabs {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 2px;
+}
+
+.rel-filter-btn {
+  background: #231221;
+  border: 1px solid #500724;
+  color: #f9a8d4;
+  font-size: 10.5px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.rel-filter-btn:hover {
+  background: #4a044e;
+  color: #fff;
+}
+
+.rel-filter-btn.active {
+  background: #831843;
+  color: #fff;
+  font-weight: bold;
+  border-color: #f472b6;
+}
+
+.relationships-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.relationship-card {
+  background: #201322;
+  border: 1px solid #500724;
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.rel-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rel-names {
+  font-weight: bold;
+  color: #fbcfe8;
+  font-size: 11.5px;
+}
+
+.rel-type-tag {
+  font-size: 9px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+
+.tag-romance { background: #831843; color: #ffb4d6; border: 1px solid #f472b6; }
+.tag-amigo { background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; }
+.tag-melhor-amigo { background: #065f46; color: #6ee7b7; border: 1px solid #34d399; font-weight: bold; }
+.tag-mestre { background: #1e3a8a; color: #bfdbfe; border: 1px solid #60a5fa; }
+.tag-familia { background: #713f12; color: #fef08a; border: 1px solid #eab308; }
+.tag-rival { background: #450a0a; color: #fca5a5; border: 1px solid #ef4444; }
+.tag-desconfiado { background: #3b200b; color: #fed7aa; border: 1px solid #f97316; }
+
+.rel-affinity-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+}
+
+.rel-affinity-bar-track {
+  flex-grow: 1;
+  height: 6px;
+  background: #111;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.rel-affinity-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.rel-dialogue-snippet {
+  font-family: monospace;
+  font-size: 10px;
+  color: #cbd5e1;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-style: italic;
+  border-left: 2px solid #831843;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE UNIVERSAL & SUPORTE MULTIPLATAFORMA (MOBILE / TABLET / DESKTOP)
+   ========================================================================== */
+.mobile-side-header {
+  display: none;
+}
+
+/* Telas de Tablets e Smartphones (<= 920px) */
+@media (max-width: 920px) {
+  .window-menubar {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    padding: 4px 6px;
+    gap: 8px;
+  }
+  .window-menubar::-webkit-scrollbar {
+    height: 3px;
+  }
+  .window-menubar::-webkit-scrollbar-thumb {
+    background: #808080;
+  }
+
+  .workspace-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    position: relative;
+    padding: 3px;
+  }
+
+  .viewport-panel {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Painel Lateral em modo Drawer deslizante */
+  .side-panel {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 50;
+    background: #d4d0c8;
+    padding: 6px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+  }
+
+  .side-panel.mobile-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-side-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    border-radius: 2px;
+  }
+
+  .btn-close-mobile-panel {
+    background: #c0c0c0;
+    color: #000;
+    border: 1px outset #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  /* Ajustes da toolbar de controles para touch em telas pequenas */
+  .controls-toolbar {
+    gap: 4px;
+    padding: 4px;
+  }
+  .toolbar-row {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .speed-controls, .view-mode-controls, .pan-controls {
+    flex-wrap: wrap;
+  }
+  .retro-btn {
+    padding: 4px 7px;
+    font-size: 10.5px;
+  }
+
+  /* Modais ocupam tela cheia sem quebrar */
+  .modal-content {
+    max-width: 96vw !important;
+    width: 96vw !important;
+    max-height: 94vh !important;
+    border-width: 2px;
+  }
+  .modal-body {
+    padding: 8px;
+    max-height: calc(90vh - 80px);
+  }
+
+  .bestiary-grid {
+    grid-template-columns: 1fr;
+  }
+  .miracles-container {
+    grid-template-columns: 1fr;
+  }
+  .relationships-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Suporte para Fallback Fullscreen em iOS Safari */
+.ios-fullscreen {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999999 !important;
+}
+
+canvas#viewport-canvas {
+  touch-action: none;
+}
+
+/* ==========================================================================
+   CUTSCENES DE IMPORTAÇÃO E EXPORTAÇÃO QUÂNTICA
+   ========================================================================== */
+.modal-transfer-content {
+  width: min(840px, 96vw);
+  max-width: 96vw;
+  background: #0f172a;
+  border: 3px outset #0284c7;
+  box-shadow: 0 0 35px rgba(2, 132, 199, 0.45);
+  color: #f8fafc;
+}
+
+.transfer-modal-body {
+  padding: 12px;
+  background: #050b14;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(88vh - 90px);
+  overflow-y: auto;
+}
+
+.transfer-canvas-wrapper {
+  position: relative;
+  background: #020617;
+  border: 2px inset #0369a1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 380px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+canvas#transfer-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.transfer-hud-overlay {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.transfer-badge {
+  background: rgba(3, 7, 18, 0.85);
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.transfer-timer {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #f59e0b;
+  color: #fbbf24;
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+}
+
+.transfer-narration-box {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid #1e293b;
+  border-left: 4px solid #38bdf8;
+  border-radius: 4px;
+  padding: 12px 14px;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.transfer-target-info {
+  font-family: monospace;
+  font-size: 11px;
+  color: #94a3b8;
+  border-bottom: 1px dashed #334155;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.transfer-log-text {
+  font-family: 'Courier New', monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #f1f5f9;
+  flex-grow: 1;
+}
+
+.transfer-type-hint {
+  font-size: 9px;
+  color: #64748b;
+  text-align: right;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.transfer-footer {
+  background: #091322;
+  border-top: 1px solid #1e293b;
+}
+
+

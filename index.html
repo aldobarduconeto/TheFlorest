@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A FLORESTA.EXE - Simulação de Ecossistema & Evolução (Realista Fullscreen)</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Fechamento garantido universal de qualquer modal
+    window.closeAllModals = function() {
+      document.querySelectorAll('.modal-overlay').forEach(function(m) {
+        m.classList.remove('visible');
+        m.style.display = 'none';
+      });
+      if (window.ForestGame && window.ForestGame.controller) {
+        window.ForestGame.controller.activeModal = null;
+      }
+    };
+  </script>
+</head>
+<body>
+
+  <div class="crt-monitor">
+    <div class="retro-window">
+      <!-- Titlebar -->
+      <div class="window-titlebar">
+        <span>🌲 A FLORESTA v1.0 [FEED QUÂNTICO 360º] - Feito por Avid</span>
+        <div class="window-controls">
+          <button class="win-btn" id="btn-fullscreen" title="Alternar Modo Tela Cheia">⛶</button>
+          <button class="win-btn">_</button>
+          <button class="win-btn">□</button>
+          <button class="win-btn">×</button>
+        </div>
+      </div>
+
+      <!-- Menubar -->
+      <div class="window-menubar">
+        <span class="menu-item" id="btn-about">Sobre</span>
+        <span class="menu-item" id="btn-prequel" style="color: #ffd700; font-weight: bold;">🎬 Cutscene Prequel</span>
+        <span class="menu-item" id="btn-relationships" style="color: #ff66cc; font-weight: bold;">❤️ Relações & Amizades (IA)</span>
+        <span class="menu-item" id="btn-chronicle">📜 Crônica da IA</span>
+        <span class="menu-item" id="btn-bestiary">🐾 Bestiário</span>
+        <span class="menu-item" id="btn-lineage">🌳 Genealogia</span>
+        <span class="menu-item" id="btn-miracles" style="color: #ffd700; font-weight: bold;">✨ Milagres da Lente</span>
+        <span class="menu-item" id="btn-avid" style="color: #ff4d6d; font-weight: bold;">✉️ E-mails de Avid</span>
+        <span class="menu-item" id="btn-toggle-pause">Pausar Tempo</span>
+        <span class="menu-item" id="btn-toggle-mobile-side" style="display: none; color: #00ffff; font-weight: bold;">👥 Painel (250)</span>
+        <span class="menu-item" id="menu-fullscreen" style="font-weight: bold;">⛶ Tela Cheia</span>
+        <span class="menu-item" style="color: #8b0000; font-weight: bold;" id="btn-self-import">⚠️ Importar Sam Wilson</span>
+      </div>
+
+      <!-- Main Workspace (Preenche 100% da Altura e Largura) -->
+      <div class="workspace-layout">
+        <!-- Coluna Esquerda: Câmera, HUD e Controles -->
+        <div class="viewport-panel">
+          <!-- Visor da Câmera 360 (Expande dinamicamente para ocupar todo o espaço) -->
+          <div class="canvas-wrapper">
+            <canvas id="viewport-canvas"></canvas>
+            <div class="crt-scanlines"></div>
+          </div>
+
+          <!-- HUD de Informações e Era Atual -->
+          <div class="hud-status-bar">
+            <div class="hud-item">
+              <span class="hud-title">Era Atual</span>
+              <span class="hud-value" id="hud-era">Floresta Hostil Primitiva</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-title">Tempo Simulado</span>
+              <span class="hud-value" id="hud-years">0.00 anos</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-title">População Humana</span>
+              <span class="hud-value" id="hud-pop">0 humanos</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-title">Clima Ativo</span>
+              <span class="hud-value" id="hud-weather">Névoa Úmida & Raios de Luz</span>
+            </div>
+          </div>
+
+          <!-- Banner Narrativo da Era -->
+          <div class="hud-banner-box" id="hud-banner">
+            Feed da Câmera: Setor Selvagem Primordial
+          </div>
+
+          <!-- Controles de Câmera 360º, Modos de Visão e Velocidade do Tempo -->
+          <div class="controls-toolbar">
+            <div class="toolbar-row">
+              <div class="view-mode-controls">
+                <span class="speed-label">Modo do Visor:</span>
+                <button class="retro-btn view-btn active" data-view="GROUND_360">📷 Câmera 360º [1]</button>
+                <button class="retro-btn view-btn" data-view="TOP_DOWN">🛰️ Visão Aérea (De Cima) [2]</button>
+                <button class="retro-btn view-btn" data-view="WORLD_MAP">🌍 Mapa-Múndi Global [3]</button>
+              </div>
+
+              <div class="pan-controls">
+                <span class="speed-label">Girar 360º:</span>
+                <button class="retro-btn" id="btn-pan-left">◄ Esquerda</button>
+                <button class="retro-btn" id="btn-pan-right">Direita ►</button>
+              </div>
+            </div>
+
+            <div class="toolbar-row">
+              <div class="speed-controls">
+                <span class="speed-label">Velocidade Temporal:</span>
+                <button class="retro-btn speed-btn active" data-speed="1">1x (Real)</button>
+                <button class="retro-btn speed-btn" data-speed="60">1m/s</button>
+                <button class="retro-btn speed-btn" data-speed="3600">1h/s</button>
+                <button class="retro-btn speed-btn" data-speed="86400">1d/s</button>
+                <button class="retro-btn speed-btn" data-speed="31536000">1 ano/s</button>
+                <button class="retro-btn speed-btn" data-speed="315360000">10 anos/s</button>
+                <button class="retro-btn speed-btn" data-speed="3153600000">100 anos/s</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Catálogo de Funcionários & Terminal -->
+        <div class="side-panel" id="main-side-panel">
+          <div class="mobile-side-header" id="mobile-side-header">
+            <span>👥 Painel Corporativo & Telemetria</span>
+            <button class="retro-btn btn-close-mobile-panel" id="btn-close-mobile-side">✕ Fechar</button>
+          </div>
+          <div class="group-box flex-fill">
+            <span class="group-title">Catálogo Corporativo (250 Colaboradores)</span>
+
+            <!-- Busca e Filtros Rápidos -->
+            <div class="search-filter-container">
+              <input type="text" id="employee-search" class="retro-input" placeholder="🔍 Buscar por nome, cargo ou departamento...">
+              <div class="filter-tab-bar">
+                <button class="filter-btn active" data-filter="ALL">Todos (<span id="count-all">250</span>)</button>
+                <button class="filter-btn" data-filter="OFFICE">Escritório (<span id="count-office">250</span>)</button>
+                <button class="filter-btn" data-filter="IN_FOREST">Floresta (<span id="count-forest">0</span>)</button>
+                <button class="filter-btn" data-filter="CHILDREN">👶 Filhos (<span id="count-children">0</span>)</button>
+                <button class="filter-btn" data-filter="EXPORTED">Retornaram (<span id="count-exported">0</span>)</button>
+                <button class="filter-btn" data-filter="EXPIRED">Mortos (<span id="count-expired">0</span>)</button>
+              </div>
+            </div>
+
+            <div class="employee-list" id="employee-list">
+              <!-- Renderizado dinamicamente pelo ForestController -->
+            </div>
+          </div>
+
+          <div class="group-box terminal-box-wrapper">
+            <span class="group-title">Terminal de Eventos & Telemetria</span>
+            <div class="terminal-container" id="terminal-logs">
+              <!-- Logs do sistema da floresta -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statusbar Inferior -->
+      <div class="window-statusbar">
+        <span>Sistema Operacional Quântico | Feed 360º Estável (100% Tela Cheia)</span>
+        <span>Memória: 640 KB Base | Áudio: Web Audio API Ativa</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sobre A Floresta -->
+  <div class="modal-overlay" id="modal-about" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content">
+      <div class="window-titlebar">
+        <span>Sobre "A FLORESTA.EXE"</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>A Floresta.exe</strong> é uma recriação jogável inspirada na creepypasta e narrativa do canal SkyRox (conto original por Avid).</p>
+        <p>Você é Sam Wilson, um funcionário administrativamente marginalizado em um escritório corporativo do 50º andar. Após o falecimento de sua mãe e a desolação, você recebe um e-mail de "Avid" com acesso ao feed em tempo real de uma floresta viva e misteriosa.</p>
+        <p><strong>Mecânicas Principais:</strong></p>
+        <ul style="padding-left: 20px;">
+          <li><strong>Controle Temporal:</strong> Acelere o tempo de 1x até 100 anos por segundo.</li>
+          <li><strong>Pessoas na Tela:</strong> Veja os colonos andando pela clareira, interagindo entre si, conversando com balões de fala e reagindo aos perigos e eras!</li>
+          <li><strong>Importação com Impacto Histórico:</strong> Transfira colaboradores para desbloquear tecnologias (Medicina da Dra. Helena, Engenharia do Carlos, Higiene do Roberto, Disputas Corporativas da Marta, Rotas de Vendas do Thomas e Física Quântica do Salvador).</li>
+          <li><strong>Evolução em 13 Eras:</strong> Da sobrevivência nua ao culto da lente sagrada, megálitos, cavalaria de girafas, império feudal, bunker ômega, apocalipse atômico e a utopia cósmica.</li>
+          <li><strong>3 Modos de Visão:</strong> Câmera 360º em solo, Visão Aérea de Reconhecimento e Mapa-Múndi Global.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="retro-btn btn-close-modal" onclick="window.closeAllModals()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmação Auto-Importação -->
+  <div class="modal-overlay" id="modal-self-confirm" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content">
+      <div class="window-titlebar" style="background: linear-gradient(90deg, #8b0000, #ff3333);">
+        <span>⚠️ CONFIRMAÇÃO: AUTO-IMPORTAÇÃO</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Você está prestes a transferir Sam Wilson (Você mesmo) para a floresta!</strong></p>
+        <p>Seu corpo físico deixará o 50º andar do escritório corporativo para sempre. Você renascerá dentro do ecossistema e testemunhará o destino da civilização humana na floresta.</p>
+        <p style="font-style: italic; color: #555;">"Se você receber este e-mail de Avid... apenas agradeça por mim."</p>
+      </div>
+      <div class="modal-footer">
+        <button class="retro-btn btn-close-modal" onclick="window.closeAllModals()">Cancelar</button>
+        <button class="retro-btn retro-btn-accent" id="btn-confirm-ascend">SIM, IMPORTAR-ME AGORA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Epílogo / Carta de Avid & Mensagem Final de Wilson -->
+  <div class="modal-overlay" id="modal-epilogue" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content" style="width: 580px; border-color: #ffd700;">
+      <div class="window-titlebar" style="background: linear-gradient(90deg, #0b253b, #157347);">
+        <span>🌟 EPÍLOGO: A TRANSCENDÊNCIA DE SAM WILSON</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: #111; color: #00ff7f; padding: 10px; font-family: monospace; font-size: 11px; border: 1px solid #333; line-height: 1.5;">
+          [GRAVAÇÃO DE ÁUDIO ENCONTRADA NO 50º ANDAR - 03:42 AM]<br><br>
+          "Se alguém estiver ouvindo isso... eu não pulei da janela.<br>
+          Eu vi a nossa espécie queimar em chamas atômicas e se reerguer do pó. Eu vi essa floresta curar a terra e erguer torres até a lua.<br>
+          David... ou Avid... obrigado por não me deixar desistir.<br>
+          Se você algum dia receber o e-mail dele... apenas agradeça por mim."<br>
+          — Sam Wilson
+        </div>
+        <p><strong>Mecânicas Ativadas:</strong></p>
+        <ul style="padding-left: 20px;">
+          <li><strong>Imortalidade Biológica:</strong> Wilson nunca expira nem envelhece na floresta.</li>
+          <li><strong>Acesso Direto à Utopia Cósmica:</strong> O ecossistema atinge a Era 12 transcendente.</li>
+          <li><strong>Bloqueio de Retorno:</strong> O escritório do mundo real foi abandonado; não há mais ninguém para operar a tecla de exportação.</li>
+          <li><strong>Entidade Radiante:</strong> Sam Wilson caminha pelo solo emitindo uma aura cósmica perene.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="retro-btn btn-close-modal" onclick="window.closeAllModals()">Continuar Observando a Utopia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Laudo de Expiração & Últimas Palavras da História -->
+  <div class="modal-overlay" id="modal-expiration" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content" style="width: 620px; border-color: #8b0000; box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);">
+      <div class="window-titlebar" style="background: linear-gradient(90deg, #4a0000, #8b0000);">
+        <span>💀 LAUDO DE EXPIRAÇÃO & ÚLTIMAS PALAVRAS - A FLORESTA.EXE</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body" id="expiration-body">
+        <!-- Preenchido dinamicamente com o relato arrepiante da creepypasta -->
+      </div>
+      <div class="modal-footer">
+        <button class="retro-btn btn-close-modal" onclick="window.closeAllModals()">Arquivar no Registro do 50º Andar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Crônica Histórica Gerada pela IA Gemma 2B -->
+  <div class="modal-overlay" id="modal-chronicle" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content" style="width: 660px; border-color: #00ff7f; box-shadow: 0 0 25px rgba(0, 255, 127, 0.4);">
+      <div class="window-titlebar" style="background: linear-gradient(90deg, #052613, #157347);">
+        <span>📜 CRÔNICA HISTÓRICA DO PLANETA - GERADA POR IA (GEMMA 2B)</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 11px; color: #444; margin-bottom: 6px;">
+          Esta crônica e as eras da civilização são sintetizadas em tempo real pela IA local <strong>Gemma 2 2B</strong>, registrando as consequências de cada importação, nascimento e decisão na floresta.
+        </div>
+        <div style="background: #0a140d; border: 1px solid #1e4a2c; padding: 12px; color: #a3e635; font-size: 11px; font-family: monospace; line-height: 1.6; max-height: 380px; overflow-y: auto;" id="chronicle-content">
+          <!-- Capítulos e Eras gerados dinamicamente pela IA -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="retro-btn" id="btn-ai-generate-chapter" style="background: #052e16; color: #00ff7f; border-color: #00ff7f;">✨ Gerar Novo Capítulo da História com IA</button>
+        <button class="retro-btn btn-close-modal" onclick="window.closeAllModals()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bestiário Alienígena Interativo -->
+  <div class="modal-overlay" id="modal-bestiary" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content" style="width: 700px; border-color: #10b981; box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);">
+      <div class="window-titlebar" style="background: linear-gradient(90deg, #064e3b, #047857);">
+        <span>🐾 BESTIÁRIO ALIENÍGENA - FAUNA & FLORA DA FLORESTA.EXE</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 11px; color: #555; margin-bottom: 8px;">
+          Catálogo biológico das formas de vida hostis e simbióticas que habitam a biosfera alienígena. Os dados evoluem conforme os colonos desenvolvem tecnologias e domesticam predadores.
+        </div>
+        <div class="bestiary-grid" id="bestiary-list">
+          <!-- Renderizado dinamicamente pelo controller -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="retro-btn btn-close-modal" onclick="window.closeAllModals()">Fechar Bestiário</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Terminal de E-mails Secretos de Avid (Outlook 98 Retrô) -->
+  <div class="modal-overlay" id="modal-avid-inbox" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content" style="width: 720px; border-color: #000080; box-shadow: 0 0 25px rgba(0, 0, 128, 0.4);">
+      <div class="window-titlebar" style="background: linear-gradient(90deg, #000080, #1084d0);">
+        <span>✉️ CLIENTE DE MENSAGENS INTERNAS - TERMINAL DO 50º ANDAR [AVID]</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body" style="padding: 6px;">
+        <div class="email-client-container">
+          <div class="email-inbox-list" id="email-inbox-items">
+            <!-- Lista de e-mails de Avid -->
+          </div>
+          <div class="email-reader-pane" id="email-reader-content">
+            <div style="color: #666; font-size: 11px; text-align: center; margin-top: 50px;">Selecione um e-mail na lista para visualizar o conteúdo descriptografado.</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="retro-btn btn-close-modal" onclick="window.closeAllModals()">Desconectar Terminal de E-mail</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Árvore Genealógica das Gerações -->
+  <div class="modal-overlay" id="modal-lineage" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content" style="width: 720px; border-color: #14b8a6; box-shadow: 0 0 25px rgba(20, 184, 166, 0.4);">
+      <div class="window-titlebar" style="background: linear-gradient(90deg, #134e4a, #0f766e);">
+        <span>🌳 ÁRVORE GENEALÓGICA & LINHAGEM HISTÓRICA DOS DESCENDENTES</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 11px; color: #555; margin-bottom: 6px;">
+          Mapeamento genético dos fundadores importados da Terra e de seus filhos, netos e bisnetos nascidos sob a luz da Lente Sagrada.
+        </div>
+        <div class="lineage-tree-container" id="lineage-tree-content">
+          <!-- Renderizado dinamicamente -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="retro-btn btn-close-modal" onclick="window.closeAllModals()">Fechar Genealogia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Milagres & Intervenções da Lente Sagrada -->
+  <div class="modal-overlay" id="modal-miracles" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content" style="width: 650px; border-color: #f59e0b; box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);">
+      <div class="window-titlebar" style="background: linear-gradient(90deg, #78350f, #b45309);">
+        <span>✨ MILAGRES DA LENTE DIVINA - INTERVENÇÕES DO OBSERVADOR</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 11px; color: #444; margin-bottom: 10px;">
+          Como operador da câmera com a luz vermelha sagrada, Sam Wilson pode canalizar pulsos quânticos pelo visor, sendo venerado pelos colonos como manifestações divinas.
+        </div>
+        <div class="miracles-container">
+          <div class="miracle-card">
+            <div class="miracle-title">🔴 Clarão da Lente Divina</div>
+            <div class="miracle-desc">Dispara um pulso luminoso escarlate através da câmera. Aterroriza e afugenta centopeias albinas gigantes das proximidades por 60 segundos.</div>
+            <button class="miracle-action-btn" id="btn-miracle-flash">Acionar Clarão Carmesim</button>
+          </div>
+          <div class="miracle-card">
+            <div class="miracle-title">🌧️ Chuva de Seiva Quântica</div>
+            <div class="miracle-desc">Condensa partículas de seiva luminescente na atmosfera, acelerando a agricultura, a taxa de natalidade e a cura de colonos feridos.</div>
+            <button class="miracle-action-btn" id="btn-miracle-rain">Canalizar Chuva Fértil</button>
+          </div>
+          <div class="miracle-card">
+            <div class="miracle-title">⚡ Epifania dos Construtores</div>
+            <div class="miracle-desc">Transmite visões mentais aos artesãos e engenheiros da colônia, avançando imediatamente a pesquisa tecnológica da era em 25%.</div>
+            <button class="miracle-action-btn" id="btn-miracle-inspire">Inspirar Civilização</button>
+          </div>
+          <div class="miracle-card">
+            <div class="miracle-title">🛡️ Escudo Quântico da Lente</div>
+            <div class="miracle-desc">Projeta um campo de estabilidade temporal na clareira sagrada, zerando o acúmulo de traumas e pânico nos colonos por 100 anos simulados.</div>
+            <button class="miracle-action-btn" id="btn-miracle-shield">Erguer Domo Protetor</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="retro-btn btn-close-modal" onclick="window.closeAllModals()">Fechar Milagres</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cutscenes do Prequel (A História Antes da Floresta) -->
+  <div class="modal-overlay" id="modal-cutscene" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content modal-cutscene-content">
+      <div class="window-titlebar" style="background: linear-gradient(90deg, #1f1b2e, #4a154b);">
+        <span>🎬 A FLORESTA.EXE - O PREQUEL: O 50º ANDAR & O ENVIO DE AVID</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body cutscene-modal-body">
+        <!-- Indicador de Cenas do Prequel -->
+        <div class="cutscene-scene-indicator" id="cutscene-scenes-nav">
+          <button class="cutscene-scene-dot active" data-scene="0">1. O 50º Andar</button>
+          <button class="cutscene-scene-dot" data-scene="1">2. O E-mail de Avid</button>
+          <button class="cutscene-scene-dot" data-scene="2">3. Executável Proibido</button>
+          <button class="cutscene-scene-dot" data-scene="3">4. A Lente Sagrada</button>
+          <button class="cutscene-scene-dot" data-scene="4">5. O Destino das Vidas</button>
+        </div>
+
+        <!-- Visor Cinemático Animado com Efeito CRT -->
+        <div class="cutscene-canvas-wrapper">
+          <canvas id="cutscene-canvas" width="760" height="380"></canvas>
+          <div class="crt-scanlines"></div>
+          <div class="cutscene-overlay-badge" id="cutscene-badge">03:42 AM - TORRE CORPORATIVA</div>
+        </div>
+
+        <!-- Caixa de Texto / Narração Datilografada Estilo Creepypasta -->
+        <div class="cutscene-narration-box" id="cutscene-narration-box">
+          <div class="cutscene-speaker-tag" id="cutscene-speaker">SAM WILSON [50º ANDAR]</div>
+          <div class="cutscene-text-content" id="cutscene-text">
+            A chuva batia com violência contra o vidro panorâmico do 50º andar...
+          </div>
+          <div class="cutscene-type-hint">Toque ou clique para avançar o texto</div>
+        </div>
+      </div>
+      <div class="modal-footer cutscene-footer">
+        <button class="retro-btn" id="btn-cutscene-prev">◄ Cena Anterior</button>
+        <button class="retro-btn" id="btn-cutscene-replay">🔄 Rever Cena</button>
+        <button class="retro-btn retro-btn-accent" id="btn-cutscene-next">Próxima Cena ►</button>
+        <button class="retro-btn" id="btn-cutscene-skip" style="margin-left: auto; background: #2b1111; color: #ff8888; border-color: #8b0000;">⏩ Pular Cutscene / Jogar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Relações, Amizades & Conversas (IA Gemma 2B) -->
+  <div class="modal-overlay" id="modal-relationships" onclick="if(event.target===this) window.closeAllModals()">
+    <div class="modal-content modal-relationships-content">
+      <div class="window-titlebar" style="background: linear-gradient(90deg, #4a044e, #831843);">
+        <span>❤️ SISTEMA DE AMIZADES, RELAÇÕES & CONVERSAS (IA GEMMA 2B)</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeAllModals()">×</button>
+      </div>
+      <div class="modal-body relationships-modal-body">
+        <!-- Barra de Harmonia Social da Colônia -->
+        <div class="colony-harmony-panel">
+          <div class="harmony-header">
+            <span class="harmony-title">Índice de Harmonia & Coesão Social da Colônia</span>
+            <span class="harmony-value" id="harmony-percentage">85% Harmonia</span>
+          </div>
+          <div class="harmony-bar-track">
+            <div class="harmony-bar-fill" id="harmony-bar" style="width: 85%;"></div>
+          </div>
+          <div class="harmony-stats-grid">
+            <div class="stat-pill"><span class="pill-label">❤️ Romances:</span> <strong id="stat-romances">0</strong></div>
+            <div class="stat-pill"><span class="pill-label">💚 Melhores Amigos:</span> <strong id="stat-best-friends">0</strong></div>
+            <div class="stat-pill"><span class="pill-label">🎓 Mentores:</span> <strong id="stat-mentors">0</strong></div>
+            <div class="stat-pill"><span class="pill-label">⚔️ Tensões/Rivais:</span> <strong id="stat-rivals">0</strong></div>
+          </div>
+        </div>
+
+        <!-- Simulador Interativo de Diálogos por IA Gemma 2B -->
+        <div class="ai-dialogue-simulator-box">
+          <div class="simulator-title">💬 Simulador de Conversa com IA Local (Gemma 2 2B)</div>
+          <div class="simulator-controls-row">
+            <div class="sim-select-group">
+              <label>Colono 1:</label>
+              <select id="sim-human-1" class="retro-select"></select>
+            </div>
+            <div class="sim-versus-badge">⇄</div>
+            <div class="sim-select-group">
+              <label>Colono 2:</label>
+              <select id="sim-human-2" class="retro-select"></select>
+            </div>
+            <button class="retro-btn" id="btn-generate-ai-dialogue" style="background: #064e3b; color: #a7f3d0; border-color: #10b981; font-weight: bold;">
+              ✨ Gerar Diálogo com IA
+            </button>
+          </div>
+          <div class="simulator-output-box" id="sim-dialogue-output">
+            <span style="color: #6ee7b7; font-style: italic;">Selecione dois colonos e clique em "Gerar Diálogo com IA" para sintetizar uma conversa única baseada na relação e na era atual.</span>
+          </div>
+        </div>
+
+        <!-- Filtros e Lista de Relações Ativas -->
+        <div class="relationships-list-section">
+          <div class="relationships-filter-tabs">
+            <button class="rel-filter-btn active" data-relfilter="ALL">Todas as Relações (<span id="rel-count-all">0</span>)</button>
+            <button class="rel-filter-btn" data-relfilter="ROMANCE">❤️ Romances (<span id="rel-count-romance">0</span>)</button>
+            <button class="rel-filter-btn" data-relfilter="AMIGO">💚 Amizades (<span id="rel-count-amigo">0</span>)</button>
+            <button class="rel-filter-btn" data-relfilter="MESTRE_APRENDIZ">🎓 Mentores (<span id="rel-count-mestre">0</span>)</button>
+            <button class="rel-filter-btn" data-relfilter="FAMILIA">👨‍👩‍👦 Família (<span id="rel-count-familia">0</span>)</button>
+            <button class="rel-filter-btn" data-relfilter="RIVAL">⚔️ Rivais (<span id="rel-count-rival">0</span>)</button>
+          </div>
+          <div class="relationships-cards-grid" id="relationships-cards-container">
+            <!-- Injetado dinamicamente via controller -->
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="retro-btn btn-close-modal" onclick="window.closeAllModals()">Fechar Relações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cutscenes de Importação e Exportação Quântica -->
+  <div class="modal-overlay" id="modal-transfer-cutscene" onclick="if(event.target===this) window.closeTransferCutscene()">
+    <div class="modal-content modal-transfer-content">
+      <div class="window-titlebar" id="transfer-titlebar" style="background: linear-gradient(90deg, #091e3a, #2e1065);">
+        <span id="transfer-title-text">⚡ PROTOCOLO QUÂNTICO DE TRANSLOCAÇÃO // LENTE SAGRADA</span>
+        <button class="win-btn btn-close-modal" onclick="window.closeTransferCutscene()">×</button>
+      </div>
+      <div class="modal-body transfer-modal-body">
+        <!-- Visor Cinemático de Transferência Quântica -->
+        <div class="transfer-canvas-wrapper">
+          <canvas id="transfer-canvas" width="760" height="380"></canvas>
+          <div class="crt-scanlines"></div>
+          <div class="transfer-hud-overlay">
+            <div class="transfer-badge" id="transfer-badge">STATUS: SINCRONIZANDO VÓRTICE QUÂNTICO</div>
+            <div class="transfer-timer" id="transfer-timer">T-DIFF: +525.600x // CONEXÃO 360°</div>
+          </div>
+        </div>
+
+        <!-- Painel de Telemetria e Registro Datilografado -->
+        <div class="transfer-narration-box" id="transfer-narration-box">
+          <div class="transfer-target-info" id="transfer-target-info">
+            SUJEITO: <span id="transfer-emp-name" style="color: #38bdf8; font-weight: bold;">--</span> | 
+            SETOR: <span id="transfer-emp-dept" style="color: #a7f3d0;">--</span> | 
+            STATUS: <span id="transfer-emp-status" style="color: #facc15;">--</span>
+          </div>
+          <div class="transfer-log-text" id="transfer-log-text">
+            Inicializando vetores moleculares e barometria temporal...
+          </div>
+          <div class="transfer-type-hint">Clique para avançar animação</div>
+        </div>
+      </div>
+      <div class="modal-footer transfer-footer">
+        <button class="retro-btn" id="btn-transfer-replay">🔄 Rever Sequência</button>
+        <button class="retro-btn retro-btn-accent" id="btn-transfer-complete" onclick="window.closeTransferCutscene()">Confirmar & Prosseguir [OK]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Clássico Universal -->
+  <script src="js/the-florest.js"></script>
+</body>
+</html>

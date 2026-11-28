@@ -1,0 +1,13 @@
+{
+  "appId": "com.avid.theflorest",
+  "appName": "A FLORESTA.EXE",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#008080",
+    "allowMixedContent": true
+  }
+}

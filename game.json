@@ -1,0 +1,2762 @@
+{
+  "firstLayout": "PrequelScene",
+  "gdVersion": {
+    "build": 287,
+    "major": 5,
+    "minor": 6,
+    "revision": 0
+  },
+  "properties": {
+    "adaptGameResolutionAtRuntime": true,
+    "antialiasingMode": "none",
+    "antialisingEnabledOnMobile": false,
+    "folderProject": false,
+    "orientation": "landscape",
+    "packageName": "com.avid.theflorest",
+    "pixelsRounding": true,
+    "projectUuid": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+    "scaleMode": "linear",
+    "sizeOnStartupMode": "adaptWidth",
+    "templateSlug": "",
+    "useDeprecatedZeroAsDefaultStringVariable": true,
+    "version": "1.0.0",
+    "name": "A FLORESTA.EXE",
+    "description": "",
+    "author": "Avid / Sam Wilson",
+    "windowWidth": 1280,
+    "windowHeight": 720,
+    "latestCompilationDirectory": "",
+    "maxFPS": 0,
+    "minFPS": 30,
+    "verticalSync": true,
+    "platformSpecificAssets": {
+      "android-icon-144": "",
+      "android-icon-192": "",
+      "android-icon-36": "",
+      "android-icon-48": "",
+      "android-icon-72": "",
+      "android-icon-96": "",
+      "android-windowSplashScreenAnimatedIcon": "",
+      "desktop-icon-512": "",
+      "ios-icon-100": "",
+      "ios-icon-1024": "",
+      "ios-icon-114": "",
+      "ios-icon-120": "",
+      "ios-icon-144": "",
+      "ios-icon-152": "",
+      "ios-icon-167": "",
+      "ios-icon-180": "",
+      "ios-icon-20": "",
+      "ios-icon-29": "",
+      "ios-icon-40": "",
+      "ios-icon-50": "",
+      "ios-icon-57": "",
+      "ios-icon-58": "",
+      "ios-icon-60": "",
+      "ios-icon-72": "",
+      "ios-icon-76": "",
+      "ios-icon-80": "",
+      "ios-icon-87": ""
+    },
+    "loadingScreen": {
+      "backgroundColor": 0,
+      "backgroundFadeInDuration": 0.2,
+      "backgroundImageResourceName": "",
+      "gdevelopLogoStyle": "light",
+      "logoAndProgressFadeInDuration": 0.2,
+      "logoAndProgressLogoFadeInDelay": 0.2,
+      "minDuration": 1.5,
+      "progressBarColor": 16777215,
+      "progressBarHeight": 20,
+      "progressBarMaxWidth": 200,
+      "progressBarMinWidth": 40,
+      "progressBarWidthPercent": 30,
+      "showGDevelopSplash": true,
+      "showProgressBar": true
+    },
+    "watermark": {
+      "placement": "bottom-left",
+      "showWatermark": true
+    },
+    "authorIds": [],
+    "authorUsernames": [],
+    "categories": [],
+    "playableDevices": [],
+    "extensionProperties": [],
+    "platforms": [
+      {
+        "name": "GDevelop JS platform"
+      }
+    ],
+    "currentPlatform": "GDevelop JS platform"
+  },
+  "resources": {
+    "resources": [
+      {
+        "alwaysLoaded": false,
+        "file": "assets/terminal_bg.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/terminal_bg.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "alwaysLoaded": false,
+        "file": "assets/btn_bg.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/btn_bg.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "alwaysLoaded": false,
+        "file": "assets/desktop_bg.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/desktop_bg.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "alwaysLoaded": false,
+        "file": "assets/win_frame.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/win_frame.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "alwaysLoaded": false,
+        "file": "assets/feed_screen.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/feed_screen.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "alwaysLoaded": false,
+        "file": "assets/taskbar_bg.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/taskbar_bg.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "alwaysLoaded": false,
+        "file": "assets/ascension_bg.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/ascension_bg.png",
+        "smoothed": false,
+        "userAdded": true
+      }
+    ]
+  },
+  "objects": [],
+  "objectsFolderStructure": {
+    "folderName": "__ROOT"
+  },
+  "objectsGroups": [],
+  "variables": [
+    {
+      "name": "VirtualTimeYears",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "SpeedMultiplier",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "EraId",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "EraName",
+      "type": "string",
+      "value": "Floresta Hostil Primitiva"
+    },
+    {
+      "name": "Population",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "TechScore",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "HarmonyScore",
+      "type": "number",
+      "value": 100
+    },
+    {
+      "name": "ActiveWeather",
+      "type": "string",
+      "value": "NÃ©voa Ãšmida & Raios de Luz"
+    },
+    {
+      "name": "CameraAngleDeg",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "ColonistsInForest",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "ColonistsBorn",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "RomancesCount",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "SamWilsonAscended",
+      "type": "boolean",
+      "value": false
+    },
+    {
+      "name": "PrequelSeen",
+      "type": "boolean",
+      "value": false
+    },
+    {
+      "name": "CurrentSpeakerSpeech",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "LastAIText",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "SoundMuted",
+      "type": "boolean",
+      "value": false
+    }
+  ],
+  "layouts": [
+    {
+      "b": 13,
+      "disableInputWhenNotFocused": true,
+      "mangledName": "PrequelScene",
+      "name": "PrequelScene",
+      "r": 10,
+      "renderer3DWorldScale": 100,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": false,
+      "title": "A FLORESTA.EXE - Prequel Creepypasta (50Âº Andar)",
+      "v": 6,
+      "uiSettings": {
+        "grid": false,
+        "gridType": "isometric",
+        "gridWidth": 32,
+        "gridHeight": 32,
+        "gridDepth": 32,
+        "gridOffsetX": 0,
+        "gridOffsetY": 0,
+        "gridOffsetZ": 0,
+        "gridColor": 10401023,
+        "gridAlpha": 0.8,
+        "snap": false,
+        "zoomFactor": 1,
+        "windowMask": false,
+        "selectedLayer": "",
+        "gameEditorMode": "instances-editor"
+      },
+      "objectsGroups": [],
+      "variables": [
+        {
+          "name": "TypewriterTimer",
+          "persistentUuid": "a67ea7ea-8188-4d3a-8d52-b9a4250a4684",
+          "type": "number",
+          "value": 0
+        },
+        {
+          "name": "CurrentLineIndex",
+          "persistentUuid": "ed36be40-c2ab-4917-896f-cf2a5288fb70",
+          "type": "number",
+          "value": 0
+        }
+      ],
+      "instances": [
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 660,
+          "layer": "",
+          "name": "PrequelTerminal",
+          "persistentUuid": "10000000-0000-0000-0000-000000000001",
+          "width": 1220,
+          "x": 30,
+          "y": 30,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 36,
+          "layer": "GUI",
+          "name": "PrequelHeader",
+          "persistentUuid": "10000000-0000-0000-0000-000000000002",
+          "width": 1160,
+          "x": 60,
+          "y": 50,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 480,
+          "layer": "GUI",
+          "name": "PrequelStoryText",
+          "persistentUuid": "10000000-0000-0000-0000-000000000003",
+          "width": 1160,
+          "x": 60,
+          "y": 100,
+          "zOrder": 11,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 45,
+          "layer": "GUI",
+          "name": "BtnSkipPrequel",
+          "persistentUuid": "10000000-0000-0000-0000-000000000004",
+          "width": 320,
+          "x": 900,
+          "y": 620,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 35,
+          "layer": "GUI",
+          "name": "BtnSkipText",
+          "persistentUuid": "10000000-0000-0000-0000-000000000005",
+          "width": 300,
+          "x": 920,
+          "y": 632,
+          "zOrder": 21,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        }
+      ],
+      "objects": [
+        {
+          "assetStoreId": "",
+          "bottomMargin": 4,
+          "height": 32,
+          "leftMargin": 4,
+          "name": "PrequelTerminal",
+          "persistentUuid": "66614dea-8150-43a0-904f-c9ceff993597",
+          "rightMargin": 4,
+          "texture": "assets/terminal_bg.png",
+          "tiled": false,
+          "topMargin": 4,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "PrequelHeader",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "QUANTUM POINT CORP - 50º ANDAR [FEED AVID // SESSÃO RESTRITA]",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 18,
+          "color": {
+            "r": 0,
+            "g": 255,
+            "b": 204
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "PrequelStoryText",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "r": 51,
+            "g": 255,
+            "b": 102
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnSkipPrequel",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "BtnSkipText",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": ">> INICIAR SIMULAÇÃO [ESPAÇO]",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 14,
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        }
+      ],
+      "objectsFolderStructure": {
+        "folderName": "__ROOT",
+        "children": [
+          {
+            "objectName": "PrequelTerminal"
+          },
+          {
+            "objectName": "PrequelHeader"
+          },
+          {
+            "objectName": "PrequelStoryText"
+          },
+          {
+            "objectName": "BtnSkipPrequel"
+          },
+          {
+            "objectName": "BtnSkipText"
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "DepartScene"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// INICIALIZAÇÃO DO PREQUEL NO GDEVELOP 5\nconsole.log('[GDevelop 5] Iniciando PrequelScene...');\nconst header = runtimeScene.getObjects('PrequelHeader')[0];\nif (header) {\n  header.setString('QUANTUM POINT CORP - 50º ANDAR [FEED AVID // SESSÃO RESTRITA]');\n}\n\nconst btn = runtimeScene.getObjects('BtnSkipText')[0];\nif (btn) {\n  btn.setString('>> CONECTAR FEED 360º [ESPAÇO]');\n}\n\nconst story = runtimeScene.getObjects('PrequelStoryText')[0];\nif (story) {\n  story.setString('OUTUBRO DE 2026. 50º ANDAR DA SEDE CORPORATIVA.\\n\\nSam Wilson permanece sozinho em sua estação após as 02:00 da madrugada.\\nSua mãe faleceu há menos de duas semanas. A diretoria corporativa negou seu pedido de licença por luto.\\n\\nA janela panorâmica do 50º andar reflete o vazio das luzes da metrópole.\\nDe repente, um som metálico de conexão interrompe o silêncio do terminal.\\n\\n[!] NOVO E-MAIL CRIPTOGRAFADO RECEBIDO DE: avid@quantumpoint.internal\\nASSUNTO: Não olhe para o parapeito. Baixe o executável.\\n\\n\\\"Sam, eu sei o que você está pensando em fazer. Não pule.\\nEu enviei o executável the-florest.exe para o seu computador.\\nÉ um feed quântico em tempo real de outro setor da realidade.\\nSe você apontar os funcionários para a floresta, o ciclo começa...\\\"\\n\\nPressione o botão abaixo ou [ESPAÇO] para conectar o Feed Quântico 360º.');\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "KeyPressed"
+              },
+              "parameters": [
+                "",
+                "Space"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "PushScene"
+              },
+              "parameters": [
+                "",
+                "\"ForestDeskScene\""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "KeyPressed"
+              },
+              "parameters": [
+                "",
+                "Escape"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "PushScene"
+              },
+              "parameters": [
+                "",
+                "\"ForestDeskScene\""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SourisSurObjet"
+              },
+              "parameters": [
+                "BtnSkipPrequel",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "MouseButtonPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "PushScene"
+              },
+              "parameters": [
+                "",
+                "\"ForestDeskScene\""
+              ]
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "ambientLightColorB": 0,
+          "ambientLightColorG": 0,
+          "ambientLightColorR": 0,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 0.1,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "",
+          "renderingType": "",
+          "visibility": true,
+          "cameras": [
+            {
+              "defaultSize": true,
+              "defaultViewport": true,
+              "height": 0,
+              "viewportBottom": 1,
+              "viewportLeft": 0,
+              "viewportRight": 1,
+              "viewportTop": 0,
+              "width": 0
+            }
+          ],
+          "effects": []
+        },
+        {
+          "ambientLightColorB": 0,
+          "ambientLightColorG": 0,
+          "ambientLightColorR": 0,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 0.1,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "GUI",
+          "renderingType": "",
+          "visibility": true,
+          "cameras": [
+            {
+              "defaultSize": true,
+              "defaultViewport": true,
+              "height": 0,
+              "viewportBottom": 1,
+              "viewportLeft": 0,
+              "viewportRight": 1,
+              "viewportTop": 0,
+              "width": 0
+            }
+          ],
+          "effects": []
+        }
+      ],
+      "behaviorsSharedData": []
+    },
+    {
+      "b": 128,
+      "disableInputWhenNotFocused": true,
+      "mangledName": "ForestDeskScene",
+      "name": "ForestDeskScene",
+      "r": 0,
+      "renderer3DWorldScale": 100,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": false,
+      "title": "A FLORESTA.EXE - Desktop do 50Âº Andar & Feed QuÃ¢ntico 360Â°",
+      "v": 128,
+      "uiSettings": {
+        "grid": false,
+        "gridType": "isometric",
+        "gridWidth": 32,
+        "gridHeight": 32,
+        "gridOffsetX": 0,
+        "gridOffsetY": 0,
+        "gridColor": 10401023,
+        "gridAlpha": 0.8,
+        "snap": false,
+        "zoomFactor": 1,
+        "windowMask": false
+      },
+      "objectsGroups": [],
+      "variables": [],
+      "instances": [
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 720,
+          "layer": "",
+          "name": "DesktopBackground",
+          "persistentUuid": "20000000-0000-0000-0000-000000000001",
+          "width": 1280,
+          "x": 0,
+          "y": 0,
+          "zOrder": 0,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 650,
+          "layer": "",
+          "name": "WindowFrame",
+          "persistentUuid": "20000000-0000-0000-0000-000000000002",
+          "width": 1020,
+          "x": 20,
+          "y": 20,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 28,
+          "layer": "GUI",
+          "name": "TitleBarText",
+          "persistentUuid": "20000000-0000-0000-0000-000000000003",
+          "width": 800,
+          "x": 35,
+          "y": 28,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 520,
+          "layer": "",
+          "name": "CameraFeedCanvas",
+          "persistentUuid": "20000000-0000-0000-0000-000000000004",
+          "width": 960,
+          "x": 45,
+          "y": 65,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 30,
+          "layer": "GUI",
+          "name": "EraBannerText",
+          "persistentUuid": "20000000-0000-0000-0000-000000000005",
+          "width": 940,
+          "x": 55,
+          "y": 75,
+          "zOrder": 15,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 24,
+          "layer": "GUI",
+          "name": "HUD_TimeText",
+          "persistentUuid": "20000000-0000-0000-0000-000000000006",
+          "width": 400,
+          "x": 55,
+          "y": 550,
+          "zOrder": 15,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 24,
+          "layer": "GUI",
+          "name": "HUD_PopText",
+          "persistentUuid": "20000000-0000-0000-0000-000000000007",
+          "width": 300,
+          "x": 470,
+          "y": 550,
+          "zOrder": 15,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 24,
+          "layer": "GUI",
+          "name": "HUD_TechText",
+          "persistentUuid": "20000000-0000-0000-0000-000000000008",
+          "width": 300,
+          "x": 780,
+          "y": 550,
+          "zOrder": 15,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 40,
+          "layer": "GUI",
+          "name": "BtnPanLeft",
+          "persistentUuid": "20000000-0000-0000-0000-000000000009",
+          "width": 120,
+          "x": 45,
+          "y": 615,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 40,
+          "layer": "GUI",
+          "name": "BtnPanRight",
+          "persistentUuid": "20000000-0000-0000-0000-000000000010",
+          "width": 120,
+          "x": 175,
+          "y": 615,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 38,
+          "layer": "GUI",
+          "name": "BtnSpeed1x",
+          "persistentUuid": "20000000-0000-0000-0000-000000000011",
+          "width": 60,
+          "x": 320,
+          "y": 615,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 38,
+          "layer": "GUI",
+          "name": "BtnSpeed10x",
+          "persistentUuid": "20000000-0000-0000-0000-000000000012",
+          "width": 60,
+          "x": 390,
+          "y": 615,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 38,
+          "layer": "GUI",
+          "name": "BtnSpeed100x",
+          "persistentUuid": "20000000-0000-0000-0000-000000000013",
+          "width": 65,
+          "x": 460,
+          "y": 615,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 38,
+          "layer": "GUI",
+          "name": "BtnSpeed1000x",
+          "persistentUuid": "20000000-0000-0000-0000-000000000014",
+          "width": 75,
+          "x": 535,
+          "y": 615,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 38,
+          "layer": "GUI",
+          "name": "BtnMiracleFlash",
+          "persistentUuid": "20000000-0000-0000-0000-000000000015",
+          "width": 95,
+          "x": 630,
+          "y": 615,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 38,
+          "layer": "GUI",
+          "name": "BtnMiracleRain",
+          "persistentUuid": "20000000-0000-0000-0000-000000000016",
+          "width": 95,
+          "x": 735,
+          "y": 615,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 38,
+          "layer": "GUI",
+          "name": "BtnMiracleInspire",
+          "persistentUuid": "20000000-0000-0000-0000-000000000017",
+          "width": 95,
+          "x": 840,
+          "y": 615,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 60,
+          "layer": "GUI",
+          "name": "BtnOpenDirectory",
+          "persistentUuid": "20000000-0000-0000-0000-000000000018",
+          "width": 190,
+          "x": 1060,
+          "y": 40,
+          "zOrder": 25,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 60,
+          "layer": "GUI",
+          "name": "BtnOpenLineage",
+          "persistentUuid": "20000000-0000-0000-0000-000000000019",
+          "width": 190,
+          "x": 1060,
+          "y": 120,
+          "zOrder": 25,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 60,
+          "layer": "GUI",
+          "name": "BtnOpenRelationships",
+          "persistentUuid": "20000000-0000-0000-0000-000000000020",
+          "width": 190,
+          "x": 1060,
+          "y": 200,
+          "zOrder": 25,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 60,
+          "layer": "GUI",
+          "name": "BtnOpenChronicles",
+          "persistentUuid": "20000000-0000-0000-0000-000000000021",
+          "width": 190,
+          "x": 1060,
+          "y": 280,
+          "zOrder": 25,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 60,
+          "layer": "GUI",
+          "name": "BtnOpenEmail",
+          "persistentUuid": "20000000-0000-0000-0000-000000000022",
+          "width": 190,
+          "x": 1060,
+          "y": 360,
+          "zOrder": 25,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 38,
+          "layer": "GUI",
+          "name": "Taskbar",
+          "persistentUuid": "20000000-0000-0000-0000-000000000023",
+          "width": 1280,
+          "x": 0,
+          "y": 682,
+          "zOrder": 50,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 30,
+          "layer": "GUI",
+          "name": "BtnStart",
+          "persistentUuid": "20000000-0000-0000-0000-000000000024",
+          "width": 90,
+          "x": 5,
+          "y": 686,
+          "zOrder": 55,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 24,
+          "layer": "GUI",
+          "name": "ClockText",
+          "persistentUuid": "20000000-0000-0000-0000-000000000025",
+          "width": 100,
+          "x": 1170,
+          "y": 690,
+          "zOrder": 55,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        }
+      ],
+      "objects": [
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "DesktopBackground",
+          "rightMargin": 3,
+          "texture": "assets/desktop_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "WindowFrame",
+          "rightMargin": 3,
+          "texture": "assets/win_frame.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "TitleBarText",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "CameraFeedCanvas",
+          "type": "PanelSpriteObject::PanelSprite",
+          "updateIfNotVisible": true,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "texture": "assets/feed_screen.png",
+          "leftMargin": 1,
+          "topMargin": 1,
+          "rightMargin": 1,
+          "bottomMargin": 1,
+          "tiled": false
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "EraBannerText",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "HUD_TimeText",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "HUD_PopText",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "HUD_TechText",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnPanLeft",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnPanRight",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnSpeed1x",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnSpeed10x",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnSpeed100x",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnSpeed1000x",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnMiracleFlash",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnMiracleRain",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnMiracleInspire",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnOpenDirectory",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnOpenLineage",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnOpenRelationships",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnOpenChronicles",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnOpenEmail",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 0,
+          "height": 32,
+          "leftMargin": 0,
+          "name": "Taskbar",
+          "rightMargin": 0,
+          "texture": "assets/taskbar_bg.png",
+          "tiled": false,
+          "topMargin": 1,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnStart",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "ClockText",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        }
+      ],
+      "objectsFolderStructure": {
+        "folderName": "__ROOT",
+        "children": [
+          {
+            "objectName": "DesktopBackground"
+          },
+          {
+            "objectName": "WindowFrame"
+          },
+          {
+            "objectName": "TitleBarText"
+          },
+          {
+            "objectName": "CameraFeedCanvas"
+          },
+          {
+            "objectName": "EraBannerText"
+          },
+          {
+            "objectName": "HUD_TimeText"
+          },
+          {
+            "objectName": "HUD_PopText"
+          },
+          {
+            "objectName": "HUD_TechText"
+          },
+          {
+            "objectName": "BtnPanLeft"
+          },
+          {
+            "objectName": "BtnPanRight"
+          },
+          {
+            "objectName": "BtnSpeed1x"
+          },
+          {
+            "objectName": "BtnSpeed10x"
+          },
+          {
+            "objectName": "BtnSpeed100x"
+          },
+          {
+            "objectName": "BtnSpeed1000x"
+          },
+          {
+            "objectName": "BtnMiracleFlash"
+          },
+          {
+            "objectName": "BtnMiracleRain"
+          },
+          {
+            "objectName": "BtnMiracleInspire"
+          },
+          {
+            "objectName": "BtnOpenDirectory"
+          },
+          {
+            "objectName": "BtnOpenLineage"
+          },
+          {
+            "objectName": "BtnOpenRelationships"
+          },
+          {
+            "objectName": "BtnOpenChronicles"
+          },
+          {
+            "objectName": "BtnOpenEmail"
+          },
+          {
+            "objectName": "Taskbar"
+          },
+          {
+            "objectName": "BtnStart"
+          },
+          {
+            "objectName": "ClockText"
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "DepartScene"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// SINCRONIZAÃ‡ÃƒO EM TEMPO REAL ENTRE O MODELO E AS VARIÃVEIS GDEVELOP",
+            "if (typeof window !== 'undefined' && window.ForestGame && window.ForestGame.model) {",
+            "  const m = window.ForestGame.model;",
+            "  const vars = runtimeScene.getVariables();",
+            "  ",
+            "  vars.get('VirtualTimeYears').setNumber(m.virtualTimeYears || 0);",
+            "  vars.get('SpeedMultiplier').setNumber(m.speedMultiplier || 1);",
+            "  vars.get('EraId').setNumber(m.currentEra ? m.currentEra.id : 0);",
+            "  vars.get('EraName').setString(m.currentEra ? m.currentEra.name : 'Primitiva');",
+            "  vars.get('Population').setNumber(m.population || 0);",
+            "  vars.get('TechScore').setNumber(m.techScore || 0);",
+            "  ",
+            "  if (m.relationshipSystem) {",
+            "    const summary = m.relationshipSystem.getSummary(m.worldHumans);",
+            "    vars.get('HarmonyScore').setNumber(summary.harmonyScore);",
+            "    vars.get('RomancesCount').setNumber(summary.romances);",
+            "  }",
+            "  ",
+            "  // AtualizaÃ§Ã£o dos textos da interface HUD",
+            "  const tTime = runtimeScene.getObjects('HUD_TimeText')[0];",
+            "  if (tTime) tTime.setString('Ano: ' + (m.virtualTimeYears || 0).toFixed(2) + 'a | Vel: ' + (m.speedMultiplier || 1) + 'x');",
+            "  ",
+            "  const tPop = runtimeScene.getObjects('HUD_PopText')[0];",
+            "  if (tPop) tPop.setString('PopulaÃ§Ã£o: ' + (m.population || 0) + ' (' + (m.bornChildren ? m.bornChildren.length : 0) + ' nativos)');",
+            "  ",
+            "  const tTech = runtimeScene.getObjects('HUD_TechText')[0];",
+            "  if (tTech) tTech.setString('Tecnologia: ' + Math.floor(m.techScore || 0) + ' pts');",
+            "  ",
+            "  const tEra = runtimeScene.getObjects('EraBannerText')[0];",
+            "  if (tEra && m.currentEra) tEra.setString(m.currentEra.banner || m.currentEra.name);",
+            "  ",
+            "  // Verifica se Sam Wilson ascendeu -> Muda para a cena de ascensÃ£o",
+            "  if (m.hasAscended && !vars.get('SamWilsonAscended').getAsBoolean()) {",
+            "    vars.get('SamWilsonAscended').setBoolean(true);",
+            "    runtimeScene.getGame().getSceneStack().replace('AscensionScene', true);",
+            "  }",
+            "}"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "KeyPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "KeyPressed"
+              },
+              "parameters": [
+                "",
+                "Right"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SourisSurObjet"
+              },
+              "parameters": [
+                "BtnPanLeft",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "MouseButtonPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SourisSurObjet"
+              },
+              "parameters": [
+                "BtnPanRight",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "MouseButtonPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SourisSurObjet"
+              },
+              "parameters": [
+                "BtnMiracleFlash",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "MouseButtonPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SourisSurObjet"
+              },
+              "parameters": [
+                "BtnMiracleRain",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "MouseButtonPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SourisSurObjet"
+              },
+              "parameters": [
+                "BtnMiracleInspire",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "MouseButtonPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SourisSurObjet"
+              },
+              "parameters": [
+                "BtnOpenDirectory",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "MouseButtonPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SourisSurObjet"
+              },
+              "parameters": [
+                "BtnOpenLineage",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "MouseButtonPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SourisSurObjet"
+              },
+              "parameters": [
+                "BtnOpenRelationships",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "MouseButtonPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MONTAGEM DO FEED QUÂNTICO COMPLETO 360º NO GDEVELOP\nconsole.log('[GDevelop 5] Montando interface do ForestDeskScene...');\nif (typeof document !== 'undefined') {\n  let overlay = document.getElementById('florest-quantum-viewport');\n  if (!overlay) {\n    overlay = document.createElement('iframe');\n    overlay.id = 'florest-quantum-viewport';\n    overlay.src = 'index.html';\n    overlay.style.position = 'fixed';\n    overlay.style.top = '0';\n    overlay.style.left = '0';\n    overlay.style.width = '100vw';\n    overlay.style.height = '100vh';\n    overlay.style.border = 'none';\n    overlay.style.zIndex = '99999';\n    document.body.appendChild(overlay);\n    console.log('[GDevelop 5] Feed Quântico 360º montado com sucesso!');\n  }\n}",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "ambientLightColorB": 0,
+          "ambientLightColorG": 0,
+          "ambientLightColorR": 0,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 0.1,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "",
+          "renderingType": "",
+          "visibility": true,
+          "cameras": [
+            {
+              "defaultSize": true,
+              "defaultViewport": true,
+              "height": 0,
+              "viewportBottom": 1,
+              "viewportLeft": 0,
+              "viewportRight": 1,
+              "viewportTop": 0,
+              "width": 0
+            }
+          ],
+          "effects": []
+        },
+        {
+          "ambientLightColorB": 0,
+          "ambientLightColorG": 0,
+          "ambientLightColorR": 0,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 0.1,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "GUI",
+          "renderingType": "",
+          "visibility": true,
+          "cameras": [
+            {
+              "defaultSize": true,
+              "defaultViewport": true,
+              "height": 0,
+              "viewportBottom": 1,
+              "viewportLeft": 0,
+              "viewportRight": 1,
+              "viewportTop": 0,
+              "width": 0
+            }
+          ],
+          "effects": []
+        }
+      ],
+      "behaviorsSharedData": []
+    },
+    {
+      "b": 8,
+      "disableInputWhenNotFocused": true,
+      "mangledName": "AscensionScene",
+      "name": "AscensionScene",
+      "r": 3,
+      "renderer3DWorldScale": 100,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": false,
+      "title": "A FLORESTA.EXE - TranscendÃªncia CÃ³smica de Sam Wilson",
+      "v": 0,
+      "uiSettings": {
+        "grid": false,
+        "gridType": "isometric",
+        "gridWidth": 32,
+        "gridHeight": 32,
+        "gridOffsetX": 0,
+        "gridOffsetY": 0,
+        "gridColor": 10401023,
+        "gridAlpha": 0.8,
+        "snap": false,
+        "zoomFactor": 1,
+        "windowMask": false
+      },
+      "objectsGroups": [],
+      "variables": [],
+      "instances": [
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 720,
+          "layer": "",
+          "name": "AscensionBackdrop",
+          "persistentUuid": "30000000-0000-0000-0000-000000000001",
+          "width": 1280,
+          "x": 0,
+          "y": 0,
+          "zOrder": 0,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 45,
+          "layer": "GUI",
+          "name": "AscensionTitle",
+          "persistentUuid": "30000000-0000-0000-0000-000000000002",
+          "width": 1100,
+          "x": 90,
+          "y": 80,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 30,
+          "layer": "GUI",
+          "name": "AscensionSubtitle",
+          "persistentUuid": "30000000-0000-0000-0000-000000000003",
+          "width": 1100,
+          "x": 90,
+          "y": 140,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 320,
+          "layer": "GUI",
+          "name": "AscensionStoryText",
+          "persistentUuid": "30000000-0000-0000-0000-000000000004",
+          "width": 1100,
+          "x": 90,
+          "y": 200,
+          "zOrder": 11,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 50,
+          "layer": "GUI",
+          "name": "BtnRestartSimulation",
+          "persistentUuid": "30000000-0000-0000-0000-000000000005",
+          "width": 380,
+          "x": 450,
+          "y": 580,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "height": 30,
+          "layer": "GUI",
+          "name": "BtnRestartText",
+          "persistentUuid": "30000000-0000-0000-0000-000000000006",
+          "width": 360,
+          "x": 460,
+          "y": 592,
+          "zOrder": 21,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        }
+      ],
+      "objects": [
+        {
+          "assetStoreId": "",
+          "bottomMargin": 0,
+          "height": 32,
+          "leftMargin": 0,
+          "name": "AscensionBackdrop",
+          "rightMargin": 0,
+          "texture": "assets/ascension_bg.png",
+          "tiled": false,
+          "topMargin": 0,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "AscensionTitle",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "AscensionSubtitle",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "AscensionStoryText",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bottomMargin": 3,
+          "height": 32,
+          "leftMargin": 3,
+          "name": "BtnRestartSimulation",
+          "rightMargin": 3,
+          "texture": "assets/btn_bg.png",
+          "tiled": false,
+          "topMargin": 3,
+          "type": "PanelSpriteObject::PanelSprite",
+          "width": 32,
+          "variables": [],
+          "effects": [],
+          "behaviors": []
+        },
+        {
+          "assetStoreId": "",
+          "bold": false,
+          "italic": false,
+          "name": "BtnRestartText",
+          "smoothed": false,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "string": "",
+          "font": "",
+          "textAlignment": "",
+          "characterSize": 16,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": false,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": false,
+            "underlined": false,
+            "text": "",
+            "font": "",
+            "textAlignment": "",
+            "verticalTextAlignment": "top",
+            "characterSize": 16,
+            "lineHeight": 0,
+            "color": "255;255;255"
+          }
+        }
+      ],
+      "objectsFolderStructure": {
+        "folderName": "__ROOT",
+        "children": [
+          {
+            "objectName": "AscensionBackdrop"
+          },
+          {
+            "objectName": "AscensionTitle"
+          },
+          {
+            "objectName": "AscensionSubtitle"
+          },
+          {
+            "objectName": "AscensionStoryText"
+          },
+          {
+            "objectName": "BtnRestartSimulation"
+          },
+          {
+            "objectName": "BtnRestartText"
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "DepartScene"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "console.log('[GDevelop 5] Iniciando AscensionScene...');",
+                "const title = runtimeScene.getObjects('AscensionTitle')[0];",
+                "if (title) title.setString('â˜… TRANSCENDÃŠNCIA CÃ“SMICA CONCLUÃDA â˜…');",
+                "",
+                "const sub = runtimeScene.getObjects('AscensionSubtitle')[0];",
+                "if (sub) sub.setString('Sam Wilson fundiu sua consciÃªncia quÃ¢ntica Ã  floresta para todo o sempre.');",
+                "",
+                "const story = runtimeScene.getObjects('AscensionStoryText')[0];",
+                "if (story) {",
+                "  let totalYears = 0;",
+                "  let totalBorn = 0;",
+                "  let eraName = 'Era Desconhecida';",
+                "  if (window.ForestGame && window.ForestGame.model) {",
+                "    const m = window.ForestGame.model;",
+                "    totalYears = Math.floor(m.virtualTimeYears || 0);",
+                "    totalBorn = m.bornChildren ? m.bornChildren.length : 0;",
+                "    eraName = m.currentEra ? m.currentEra.name : 'Era Transcendental';",
+                "  }",
+                "  story.setString(",
+                "    'A janela do 50Âº andar desintegrou-se em partÃ­culas de luz ciano.\\n' +",
+                "    'O circuito quÃ¢ntico de Avid fechou o loop temporal infinito.\\n\\n' +",
+                "    'Os colonos erguem monumentos de cristal ao redor de Sam Wilson,\\n' +",
+                "    'o operador da cÃ¢mera que abandonou o teclado corporativo para ser seu Deus eterno.\\n\\n' +",
+                "    'TEMPO TOTAL TRANSCORRIDO: ' + totalYears + ' anos simulados na floresta.\\n' +",
+                "    'DESCENDENTES NASCIDOS NA MATA: ' + totalBorn + ' nativos.\\n' +",
+                "    'ERA HISTÃ“RICA ATINGIDA: ' + eraName + '.\\n\\n' +",
+                "    '\"NÃ£o hÃ¡ mais chefes. NÃ£o hÃ¡ mais janelas cinzentas. A floresta Ã© eterna.\"' ",
+                "  );",
+                "}",
+                "",
+                "const btnText = runtimeScene.getObjects('BtnRestartText')[0];",
+                "if (btnText) btnText.setString('REINICIAR A SIMULAÃ‡ÃƒO DA FLORESTA');"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SourisSurObjet"
+              },
+              "parameters": [
+                "BtnRestartSimulation",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "MouseButtonPressed"
+              },
+              "parameters": [
+                "",
+                "Left"
+              ]
+            }
+          ],
+          "actions": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "if (typeof location !== 'undefined') {",
+                "  location.reload();",
+                "} else {",
+                "  runtimeScene.getGame().getSceneStack().replace('ForestDeskScene', true);",
+                "}"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "ambientLightColorB": 0,
+          "ambientLightColorG": 0,
+          "ambientLightColorR": 0,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 0.1,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "",
+          "renderingType": "",
+          "visibility": true,
+          "cameras": [
+            {
+              "defaultSize": true,
+              "defaultViewport": true,
+              "height": 0,
+              "viewportBottom": 1,
+              "viewportLeft": 0,
+              "viewportRight": 1,
+              "viewportTop": 0,
+              "width": 0
+            }
+          ],
+          "effects": []
+        },
+        {
+          "ambientLightColorB": 0,
+          "ambientLightColorG": 0,
+          "ambientLightColorR": 0,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 0.1,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "GUI",
+          "renderingType": "",
+          "visibility": true,
+          "cameras": [
+            {
+              "defaultSize": true,
+              "defaultViewport": true,
+              "height": 0,
+              "viewportBottom": 1,
+              "viewportLeft": 0,
+              "viewportRight": 1,
+              "viewportTop": 0,
+              "width": 0
+            }
+          ],
+          "effects": []
+        }
+      ],
+      "behaviorsSharedData": []
+    }
+  ],
+  "layoutsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": [
+      {
+        "itemName": "PrequelScene"
+      },
+      {
+        "itemName": "ForestDeskScene"
+      },
+      {
+        "itemName": "AscensionScene"
+      }
+    ]
+  },
+  "externalEvents": [],
+  "externalEventsFolderStructure": {
+    "folderName": "__ROOT"
+  },
+  "testsFolderStructure": {
+    "folderName": "__ROOT"
+  },
+  "eventsFunctionsExtensions": [],
+  "externalLayouts": [],
+  "externalLayoutsFolderStructure": {
+    "folderName": "__ROOT"
+  }
+}

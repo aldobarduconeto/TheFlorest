@@ -1,0 +1,167 @@
+name: Build & Release Native (Windows, Linux, macOS, Android)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # -------------------------------------------------------------
+  # 1. BUILD DESKTOP NATIVO (WINDOWS, LINUX, MACOS)
+  # -------------------------------------------------------------
+  build-desktop:
+    name: Build Desktop (${{ matrix.os_name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            os_name: Windows
+            build_script: npm run build:win
+            output_file: A-FLORESTA-EXE-Windows-x64.zip
+          - os: ubuntu-latest
+            os_name: Linux
+            build_script: npm run build:linux
+            output_file: A-FLORESTA-EXE-Linux-x64.tar.gz
+          - os: macos-latest
+            os_name: macOS
+            build_script: npm run build:mac
+            output_file: A-FLORESTA-EXE-macOS.zip
+
+    steps:
+      - name: Checkout do Código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Instalar Dependências
+        run: npm ci || npm install
+
+      - name: Compilar Binário Nativo Desktop
+        run: ${{ matrix.build_script }}
+
+      - name: Empacotar Artefato (Windows)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/win/* -DestinationPath ${{ matrix.output_file }} -Force
+
+      - name: Empacotar Artefato (Linux)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          tar -czvf ${{ matrix.output_file }} -C dist/linux .
+
+      - name: Empacotar Artefato (macOS)
+        if: matrix.os == 'macos-latest'
+        run: |
+          zip -r ${{ matrix.output_file }} dist/mac
+
+      - name: Fazer Upload do Artefato Desktop
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os_name }}
+          path: ${{ matrix.output_file }}
+          if-no-files-found: error
+
+  # -------------------------------------------------------------
+  # 2. BUILD ANDROID NATIVO (.APK)
+  # -------------------------------------------------------------
+  build-android:
+    name: Build Android (APK)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do Código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 17
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Instalar Dependências
+        run: npm ci || npm install
+
+      - name: Inicializar e Sincronizar Capacitor Android
+        run: |
+          npx cap add android || true
+          npx cap sync android
+
+      - name: Compilar APK com Gradle
+        run: |
+          cd android
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --stacktrace
+          cd ..
+          cp android/app/build/outputs/apk/debug/app-debug.apk A-FLORESTA-EXE-Android.apk
+
+      - name: Fazer Upload do APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: A-FLORESTA-EXE-Android.apk
+          if-no-files-found: error
+
+  # -------------------------------------------------------------
+  # 3. PUBLICAR TODAS AS VERSÕES NATIVAS NO GITHUB RELEASES
+  # -------------------------------------------------------------
+  publish-release:
+    name: Publicar no GitHub Releases
+    needs: [build-desktop, build-android]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do Repositório
+        uses: actions/checkout@v4
+
+      - name: Baixar Todos os Artefatos Compilados
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Listar Arquivos Prontos para Lançamento
+        run: |
+          ls -lah release-assets
+
+      - name: Criar Lançamento no GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name || 'latest' }}
+          name: "A FLORESTA.EXE - Versão Nativa ${{ github.ref_name || 'v1.0.0' }}"
+          body: |
+            ## 🌲 A FLORESTA.EXE - Lançamento Oficial Multiplataforma Nativo
+
+            Todas as versões foram compiladas exclusivamente para plataformas nativas (versão web removida do pacote de distribuição):
+
+            ### 📦 Binários Nativos Disponíveis para Download:
+            - 🪟 **Windows (x64)**: `A-FLORESTA-EXE-Windows-x64.zip` (Executável nativo `.exe`)
+            - 🐧 **Linux (x64)**: `A-FLORESTA-EXE-Linux-x64.tar.gz` (Binário nativo Linux)
+            - 🍏 **macOS (Universal / Apple Silicon & Intel)**: `A-FLORESTA-EXE-macOS.zip` (App nativo)
+            - 📱 **Android**: `A-FLORESTA-EXE-Android.apk` (Instalador nativo APK)
+
+            ---
+            *Compilação automatizada via GitHub Actions.*
+          files: |
+            release-assets/A-FLORESTA-EXE-Windows-x64.zip
+            release-assets/A-FLORESTA-EXE-Linux-x64.tar.gz
+            release-assets/A-FLORESTA-EXE-macOS.zip
+            release-assets/A-FLORESTA-EXE-Android.apk
+          draft: false
+          prerelease: false
