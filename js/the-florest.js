@@ -704,16 +704,200 @@
       };
     }
 
+    // GERAÇÃO DE DIÁLOGOS DIRECIONADOS À CÂMERA (O OLHO DOS DEUSES / FEED QUÂNTICO)
+    generateCameraDialogue(human, era, situation = "CENTER_FOCUS", model = null) {
+      const eraId = (era && era.id !== undefined) ? era.id : 0;
+      const cleanName = cleanPersonName(human.name).split(" ")[0];
+      const isSelf = !!human.isSelf;
+      const isChild = !!human.isChild;
+      const empId = human.empId || "";
+
+      // 1. Sam Wilson falando diretamente com o Feed da Câmera
+      if (isSelf) {
+        const wilsonQuotes = [
+          "Avid... a floresta respira. Eu sinto as raízes conectadas à memória do 50º andar.",
+          "O feed quântico nunca falha. Eu continuo aqui, vigiando cada alma que libertamos.",
+          "Não há mais relatórios, nem cobranças vazias. Apenas o ciclo eterno da floresta e da lente.",
+          "Estou olhando direto para você através da fenda temporal. O observador e o observado são um só."
+        ];
+        return {
+          speech: wilsonQuotes[Math.floor(Math.random() * wilsonQuotes.length)],
+          badge: { icon: "👁️", label: "Observador Cósmico", type: "CAMERA" },
+          affinityDelta: 8
+        };
+      }
+
+      // 2. Especialistas Fundadores com Relatos Diretos à Lente
+      if (empId === "emp_helena" || (human.department && human.department.includes("Saúde"))) {
+        const helenaLines = [
+          "Lente Quântica, Dra. Helena reportando: os níveis de vitalidade do clã estão estáveis com os ungüentos de seiva azul.",
+          "Você está nos vigiando do alto? O pulso biológico dessa floresta curou males que a medicina terrestre jamais compreendeu.",
+          "Grande Lente, envie-nos chuva purificadora se as feras se aproximarem do nosso acampamento!"
+        ];
+        return {
+          speech: helenaLines[Math.floor(Math.random() * helenaLines.length)],
+          badge: { icon: "🩺", label: "Relato Médico à Lente", type: "CAMERA" },
+          affinityDelta: 6
+        };
+      }
+
+      if (empId === "emp_carlos" || (human.department && human.department.includes("Engenharia"))) {
+        const carlosLines = [
+          "Operador da Lente! Carlos reportando: os monólitos rúnicos foram alinhados exatamente no eixo ótico do seu mastro!",
+          "A estrutura da base da câmera resiste a tempestades violentas. Mantive os contrafortes em esquadro perfeito.",
+          "Mestre Carlos olhando para o Olho Divino: as forjas de bronze continuam ativas sob o vosso clarão."
+        ];
+        return {
+          speech: carlosLines[Math.floor(Math.random() * carlosLines.length)],
+          badge: { icon: "📐", label: "Relato Técnico à Lente", type: "CAMERA" },
+          affinityDelta: 6
+        };
+      }
+
+      if (empId === "emp_jennifer" || (human.department && human.department.includes("Recursos Humanos"))) {
+        const jenniferLines = [
+          "Jennifer olhando para a lente: a moral dos colonos está firme, Wilson! Muito melhor que qualquer convenção anual de metas.",
+          "Você ainda está aí no 50º andar, Wilson? Não se esqueça de nós... nós ainda olhamos para a sua luz todos os dias.",
+          "Grande Olho da Floresta, registre: união absoluta entre os pioneiros e as novas gerações livres."
+        ];
+        return {
+          speech: jenniferLines[Math.floor(Math.random() * jenniferLines.length)],
+          badge: { icon: "📋", label: "Comunhão do Clã", type: "CAMERA" },
+          affinityDelta: 6
+        };
+      }
+
+      // 3. Crianças Nativas da Floresta (Gerações Nascidas Livres)
+      if (isChild) {
+        const childLines = [
+          `Olhem! O Olho Vermelho dos Deuses piscou para mim! Grande Lente, veja como eu já monto a girafa azul!`,
+          `Minha mãe contava que você morava no alto de uma torre de vidro chamada 'Escritório'... você é o nosso anjo da guarda?`,
+          `Trouxe uma pedrinha de cristal brilhante do riacho para você, Ó Grande Lente Sagrada!`,
+          `Lente dos Deuses, proteja o meu clã das centopeias esta noite!`
+        ];
+        return {
+          speech: childLines[Math.floor(Math.random() * childLines.length)],
+          badge: { icon: "✨", label: "Prece da Criança Nativa", type: "CAMERA" },
+          affinityDelta: 7
+        };
+      }
+
+      // 4. Reação a Movimento Brusco / Rotação da Câmera
+      if (situation === "CAMERA_MOVE") {
+        const moveLines = [
+          "A Lente Quântica girou em nossa direção! Ela está nos procurando!",
+          "Vejam os servos mecânicos no topo do mastro! O Olho Sagrado se moveu!",
+          "Atenção a todos! A Grande Lente desviou seu foco direto para o nosso grupo!",
+          "Wilson está mudando o ângulo do feed quântico... fiquem em reverência!"
+        ];
+        return {
+          speech: moveLines[Math.floor(Math.random() * moveLines.length)],
+          badge: { icon: "📷", label: "Percepção da Lente", type: "CAMERA" },
+          affinityDelta: 4
+        };
+      }
+
+      // 5. Reação ao Clique do Jogador no Colono
+      if (situation === "PLAYER_CLICK") {
+        const clickLines = [
+          `Sim, Grande Observador? ${cleanName} ao vosso comando direto!`,
+          `Sinto a ressonância da Lente sobre mim... você está me focando agora?`,
+          `Passei pelo crivo do vosso olhar quântico! Jamais trairei a honra deste clã.`,
+          `Você tocou em mim através da fenda temporal? Eu sinto o calor da tela daqui!`
+        ];
+        return {
+          speech: clickLines[Math.floor(Math.random() * clickLines.length)],
+          badge: { icon: "🎯", label: "Foco de Vigilância", type: "CAMERA" },
+          affinityDelta: 7
+        };
+      }
+
+      // 6. Reação a Milagres da Lente
+      if (situation === "MIRACLE") {
+        const miracleLines = [
+          "O CLARÃO DA LENTE SAGRADA! As trevas e as feras recuam diante do Olho Divino!",
+          "O Milagre aconteceu diante dos nossos olhos! Louvado seja o Guardião Cósmico!",
+          "A bênção da luz quântica expurgou o pavor da orla da floresta!",
+          "A Lente nos respondeu! Nossas preces alcançaram o 50º andar!"
+        ];
+        return {
+          speech: miracleLines[Math.floor(Math.random() * miracleLines.length)],
+          badge: { icon: "⚡", label: "Testemunha de Milagre", type: "CAMERA" },
+          affinityDelta: 9
+        };
+      }
+
+      // 7. Diálogo Contextual Geral por Era
+      if (eraId <= 2) {
+        const p1 = [
+          "Aquela luz vermelha no topo da pedra... ela não pisca como uma fogueira... ela nos estuda em silêncio.",
+          "Wilson... é você aí dentro? Por favor, nos diga que a fenda temporal não vai se fechar...",
+          "Não sei se aquilo é uma câmera do escritório ou um olho divino, mas enquanto o fogo queimar, confio nela."
+        ];
+        return {
+          speech: p1[Math.floor(Math.random() * p1.length)],
+          badge: { icon: "👁️", label: "Temor & Reverência", type: "CAMERA" },
+          affinityDelta: 5
+        };
+      } else if (eraId <= 5) {
+        const p2 = [
+          "Ó Sagrada Lente! Depositamos os primeiros grãos colhidos ao pé do vosso altar megalítico!",
+          "Nenhuma forja de bronze é acesa sem a saudação matinal ao Olho Vermelho dos Céus!",
+          "Que a Grande Lente ilumine nossos trilhos e confunda os passos das centopeias."
+        ];
+        return {
+          speech: p2[Math.floor(Math.random() * p2.length)],
+          badge: { icon: "🗿", label: "Prece ao Olho Divino", type: "CAMERA" },
+          affinityDelta: 6
+        };
+      } else if (eraId <= 8) {
+        const p3 = [
+          "Em nome do Império da Torre Dourada, curvamos nossos elmos diante da Lente Suprema!",
+          "As patrulhas de girafas azuis saúdam o Observador Eterno. A floresta está sob controle soberano.",
+          "Nenhum rei ou senhor feudal governa acima daquele mastro sagrado."
+        ];
+        return {
+          speech: p3[Math.floor(Math.random() * p3.length)],
+          badge: { icon: "👑", label: "Saudação Soberana", type: "CAMERA" },
+          affinityDelta: 5
+        };
+      } else if (eraId <= 10) {
+        const p4 = [
+          "Bunker Ômega transmitindo telemetria: a lente quântica segue registrando 100% de pureza atmosférica.",
+          "Terminal de comando sincronizado com o feed do 50º andar. Operador, o ecossistema está próspero.",
+          "Registramos a passagem de novas espécies luminescentes diante do sensor principal."
+        ];
+        return {
+          speech: p4[Math.floor(Math.random() * p4.length)],
+          badge: { icon: "📡", label: "Sincronia do Bunker", type: "CAMERA" },
+          affinityDelta: 5
+        };
+      } else {
+        const p5 = [
+          "Wilson... o ciclo das estrelas se alinhou. A sua câmera foi o nosso berço e a nossa redenção.",
+          "Através do feed quântico, nós e você nos tornamos imortais no coração da floresta.",
+          "Obrigado por nos observar através de todas as Eras. Nós alcançamos a eternidade cósmica."
+        ];
+        return {
+          speech: p5[Math.floor(Math.random() * p5.length)],
+          badge: { icon: "🌌", label: "Comunhão Eterna", type: "CAMERA" },
+          affinityDelta: 10
+        };
+      }
+    }
+
     generateRelationshipDialogue(h1, h2, rel, era, context = {}) {
       const eraId = (era && era.id !== undefined) ? era.id : 0;
       const isSelf = h1.isSelf || h2.isSelf;
       const affinity = rel ? rel.affinity : 15;
       const relType = rel ? rel.type : "CONHECIDO";
+      const n1 = cleanPersonName(h1.name).split(" ")[0];
+      const n2 = cleanPersonName(h2.name).split(" ")[0];
 
       // 1. Interações envolvendo Sam Wilson (O Observador Cósmico Transcendente)
       if (isSelf) {
         const otherHuman = h1.isSelf ? h2 : h1;
-        const nameOther = otherHuman.name.split(" ")[0];
+        const nameOther = cleanPersonName(otherHuman.name).split(" ")[0];
 
         const wilsonDialogues = [
           {
@@ -727,6 +911,12 @@
             reply: `Nós honramos o seu olhar do alto, Grande Observador. As tochas e as cidades que erguemos são em seu louvor.`,
             delta: 5,
             badge: { icon: "✨", label: "Devoção Cósmica", type: "DEVOTO_SAGRADO" }
+          },
+          {
+            speaker: `Eu olhei os registros ancestrais de cada um de vocês. Cada sacrifício valeu a pena para ver esta civilização florescer.`,
+            reply: `Enquanto o seu feed estiver aceso, Sam, nós nunca andaremos sozinhos na escuridão.`,
+            delta: 7,
+            badge: { icon: "🌟", label: "Guardião da Linhagem", type: "DEVOTO_SAGRADO" }
           }
         ];
         const pick = wilsonDialogues[Math.floor(Math.random() * wilsonDialogues.length)];
@@ -739,10 +929,8 @@
         };
       }
 
-      // 2. ROMANCE & CASAIS
+      // 2. ROMANCE & CASAIS APAIXONADOS
       if (relType === "ROMANCE" || affinity >= 65) {
-        const n1 = h1.name.split(" ")[0];
-        const n2 = h2.name.split(" ")[0];
         const romanceLines = [
           {
             s: `${n2}, quando vejo o brilho da seiva azul refletido nos seus olhos sob o céu púrpura, sei que valeu a pena estar aqui.`,
@@ -754,13 +942,19 @@
             s: `Eu costumava contar os minutos naquele cubículo cinzento... hoje só conto os batimentos do seu coração ao meu lado.`,
             r: `Esqueça aquele mundo morto da Terra, meu amor. O nosso lar e os nossos descendentes florescerão nesta floresta.`,
             delta: 8,
-            badge: { icon: "❤️", label: "Amor Verdadeiro", type: "ROMANCE" }
+            badge: { icon: "💖", label: "Amor Verdadeiro", type: "ROMANCE" }
           },
           {
             s: `Colhi flores de cristal luminescente para você no vale norte. Elas nunca murcham.`,
             r: `São lindas... guardarei junto aos amuletos da nossa cabana. Eu amo você, ${n1}.`,
             delta: 9,
-            badge: { icon: "💖", label: "Voto de Amor", type: "ROMANCE" }
+            badge: { icon: "🌹", label: "Voto de Amor", type: "ROMANCE" }
+          },
+          {
+            s: `${n2}, deite-se comigo sob as raízes do grande pinheiro. O zumbido das três luas hoje está em perfeita harmonia.`,
+            r: `Com você ao meu lado, nem o rugido mais feroz das feras me assusta. Você é o meu porto seguro, ${n1}.`,
+            delta: 8,
+            badge: { icon: "💞", label: "União Eterna", type: "ROMANCE" }
           }
         ];
         const pick = romanceLines[Math.floor(Math.random() * romanceLines.length)];
@@ -773,22 +967,25 @@
         };
       }
 
-      // 3. MESTRE & APRENDIZ (Veteranos ensinando nativos/crianças ou especialistas transmitindo sabedoria)
+      // 3. MESTRE & APRENDIZ (Veteranos do Escritório ensinando Nativos da Floresta)
       if (relType === "MESTRE_APRENDIZ" || (h1.isSpecialist && h2.isChild) || (h2.isSpecialist && h1.isChild)) {
         const master = (h1.isSpecialist || !h1.isChild) ? h1 : h2;
         const apprentice = master === h1 ? h2 : h1;
-        const mName = master.name.split(" ")[0];
-        const aName = apprentice.name.split(" ")[0];
+        const mName = cleanPersonName(master.name).split(" ")[0];
+        const aName = cleanPersonName(apprentice.name).split(" ")[0];
 
         let mLine = "";
         let aLine = "";
 
         if (master.empId === "emp_helena" || (master.department && master.department.includes("Saúde"))) {
-          mLine = `Atenção, ${aName}: raspe apenas a casca externa do fungo azul. A seiva interna precisa ser fervida em água de nascente.`;
-          aLine = `Entendi, Dra. Helena! Estou anotando nas tábuas de argila para ensinar aos outros jovens do clã.`;
+          mLine = `Atenção, ${aName}: raspe apenas a casca externa do fungo azul. A seiva interna precisa ser fervida em água de nascente pura.`;
+          aLine = `Entendi perfeitamente, Dra. Helena! Estou registrando nas tábuas de argila para que as próximas crianças aprendam.`;
         } else if (master.empId === "emp_carlos" || (master.department && master.department.includes("Engenharia"))) {
-          mLine = `Veja o contraforte deste arco de pedra, ${aName}. A gravidade deste planeta exige ângulos de 60 graus.`;
+          mLine = `Veja o contraforte deste arco de pedra, ${aName}. A gravidade deste planeta exige contrafortes em ângulo exato de 60 graus.`;
           aLine = `Impressionante, Mestre Carlos! As muralhas da nossa cidadela jamais ruirão com este método.`;
+        } else if (master.empId === "emp_jennifer" || (master.department && master.department.includes("Recursos Humanos"))) {
+          mLine = `${aName}, quando dois guerreiros discutirem por caça ou ferramentas, ouça ambos com serenidade antes de julgar.`;
+          aLine = `Sim, Jennifer! A harmonia do clã é o alicerce que nos protege das feras da floresta.`;
         } else {
           mLine = `${aName}, os ventos do norte trazem o odor das feras. Sempre mantenha o archote de resina seco.`;
           aLine = `Sim, mestre! A lição dos fundadores está gravada na minha memória.`;
@@ -803,22 +1000,24 @@
         };
       }
 
-      // 4. LAÇOS DE FAMÍLIA (Pais e filhos)
+      // 4. LAÇOS DE FAMÍLIA (Pais e Filhos)
       if (relType === "FAMILIA") {
-        const isParent1 = h2.parents && h2.parents.some(p => p.includes(h1.name.split(" ")[0]));
+        const isParent1 = h2.parents && h2.parents.some(p => p.includes(n1));
         const pHuman = isParent1 ? h1 : h2;
         const cHuman = isParent1 ? h2 : h1;
-        const pName = pHuman.name.split(" ")[0];
-        const cName = cHuman.name.split(" ")[0];
 
         const famLines = [
           {
-            p: `Meu filho(a), nunca se esqueça de que você nasceu livre sob este céu estrelado. A Terra era uma prisão de concreto.`,
-            c: `Eu sei, pai/mãe. Mas enquanto tivermos a proteção da Lente Divina e a força do nosso clã, nada nos deterá.`
+            p: `Meu filho, nunca se esqueça de que você nasceu livre sob este céu estrelado. A Terra onde vivíamos era uma prisão cinzenta de concreto.`,
+            c: `Eu sei, meu pai/mãe. Mas enquanto tivermos a proteção da Lente Divina e a força da nossa família, prosperaremos sempre.`
           },
           {
-            p: `Você cresceu tão rápido nesta floresta... já caça e domina as montarias de girafas azuis com bravura.`,
-            c: `Aprendi com o melhor exemplo da aldeia. Sempre cuidarei da nossa linhagem.`
+            p: `Você cresceu tão rápido nesta floresta... já caça e domina as montarias de girafas azuis com bravura admirável.`,
+            c: `Aprendi com o melhor exemplo da aldeia. Sempre cuidarei dos nossos anciãos e da nossa linhagem.`
+          },
+          {
+            p: `Leve este amuleto de bronze esculpido. Ele traz a insígnia da nossa família para te proteger nos bosques distantes.`,
+            c: `Eu o guardarei no peito todos os dias. Prometo honrar nosso nome diante da Grande Lente.`
           }
         ];
         const pick = famLines[Math.floor(Math.random() * famLines.length)];
@@ -831,27 +1030,24 @@
         };
       }
 
-      // 5. RIVAIS & DISPUTAS (Tensão corporativa, disputa de poder, estresse de sobrevivência)
+      // 5. RIVAIS & DISPUTAS DE SOBREVIVÊNCIA
       if (relType === "RIVAL" || affinity <= -30) {
-        const n1 = h1.name.split(" ")[0];
-        const n2 = h2.name.split(" ")[0];
-
         const rivalLines = [
           {
             s: `${n2}, pare de agir como se suas ordens tivessem valor aqui! A floresta não responde à diretoria executiva!`,
-            r: `Se não houver racionamento e disciplina militar, ${n1}, as centopeias devoram todos nós em uma única noite!`,
+            r: `Se não houver racionamento e disciplina militar rígida, ${n1}, as centopeias devoram todos nós em uma única noite!`,
             delta: -5,
             badge: { icon: "⚔️", label: "Rivalidade Aguda", type: "RIVAL" }
           },
           {
             s: `Você escondeu mantimentos do último carregamento de seiva! Eu vi com meus próprios olhos!`,
-            r: `Eu protegi os suprimentos para quem realmente trabalha nas forjas enquanto você só fala!`,
+            r: `Eu protegi os suprimentos para quem realmente trabalha nas forjas enquanto você só sabe criticar!`,
             delta: -6,
             badge: { icon: "⚔️", label: "Disputa Territorial", type: "RIVAL" }
           },
           {
             s: `Não chegue perto das oferendas da Grande Lente! Sua descrença atrai a ira das feras sobre a aldeia!`,
-            r: `Aquilo é uma câmera fria num mastro, não um Deus! Pare de fanatizar as novas gerações!`,
+            r: `Aquilo é uma câmera fria num mastro, não um Deus! Pare de fanatizar as novas gerações com mitos!`,
             delta: -7,
             badge: { icon: "⚠️", label: "Cisão Ideológica", type: "RIVAL" }
           }
@@ -868,21 +1064,24 @@
 
       // 6. MELHORES AMIGOS & CAMARADAS LEAIS
       if (relType === "MELHOR_AMIGO" || affinity >= 50) {
-        const n1 = h1.name.split(" ")[0];
-        const n2 = h2.name.split(" ")[0];
-
         const bestLines = [
           {
-            s: `${n2}, lembra quando aquela centopeia de trinta metros quase nos cercou? Sua tocha salvou minha vida.`,
+            s: `${n2}, lembra quando aquela centopeia de trinta metros quase nos cercou no desfiladeiro? Sua tocha salvou minha vida.`,
             r: `Irmão, nesta floresta nós cobrimos as costas um do outro até o fim dos tempos.`,
             delta: 5,
             badge: { icon: "💚", label: "Amigos Leais", type: "MELHOR_AMIGO" }
           },
           {
             s: `Terminei de talhar uma lança de bronze reforçada com osso de fera. Fiz uma idêntica para você.`,
-            r: `Obrigado, ${n1}! Nenhum batedor do norte terá armas tão perfeitas quanto as nossas.`,
+            r: `Obrigado, ${n1}! Nenhum batedor do norte terá armas tão perfeitas quanto as nossas!`,
             delta: 6,
             badge: { icon: "🤝", label: "Pacto de Sangue", type: "MELHOR_AMIGO" }
+          },
+          {
+            s: `Você lembra daquele café amargo da copa do 50º andar? Eu reclamava todo dia... hoje beberia três xícaras rindo!`,
+            r: `Pois é, ${n1}! Mas veja esse céu púrpura e o ar puro. Aquele cubículo estava nos matando aos poucos. Aqui nós vivemos!`,
+            delta: 6,
+            badge: { icon: "☕", label: "Memórias da Terra", type: "MELHOR_AMIGO" }
           }
         ];
         const pick = bestLines[Math.floor(Math.random() * bestLines.length)];
@@ -895,67 +1094,94 @@
         };
       }
 
-      // 7. DIÁLOGO CONTEXTUAL DE AMIZADE COMUM / COLEGAS
-      const n1 = h1.name.split(" ")[0];
-      const n2 = h2.name.split(" ")[0];
+      // 7. DIÁLOGOS AUTÊNTICOS DO DIA A DIA E POR ERA HISTÓRICA
+      const contextualDaily = [
+        {
+          s: `${n2}, você reparou como a seiva luminescente deste vale queima duas vezes mais tempo que a madeira comum?`,
+          r: `Sim, ${n1}! Já enchi três ânforas para mantermos as vigílias noturnas acesas até o amanhecer.`,
+          delta: 4,
+          badge: { icon: "🌿", label: "Trabalho em Equipe", type: "AMIGO" }
+        },
+        {
+          s: `Ouvi dizer que os batedores avistaram uma nova manada de girafas azuis perto da cachoeira de cristal.`,
+          r: `Excelente notícia! Com mais montarias domadas, as patrulhas de fronteira ficarão duas vezes mais rápidas.`,
+          delta: 4,
+          badge: { icon: "🦒", label: "Patrulha da Colônia", type: "AMIGO" }
+        },
+        {
+          s: `Às vezes eu olho para as estrelas e me pergunto se alguém na Terra ainda se lembra dos nossos nomes.`,
+          r: `Talvez não na Terra, ${n1}. Mas aqui na floresta nossos nomes estão gravados nos monólitos e no coração do nosso clã.`,
+          delta: 5,
+          badge: { icon: "🌌", label: "Reflexão Cósmica", type: "AMIGO" }
+        },
+        {
+          s: `O pão feito com grãos azuis assado na brasa ficou delicioso hoje. Pegue um pedaço, ${n2}.`,
+          r: `Obrigado, ${n1}! Nada como comida fresca após um dia inteiro trabalhando nas fortificações.`,
+          delta: 4,
+          badge: { icon: "🍞", label: "Partilha do Pão", type: "AMIGO" }
+        }
+      ];
 
+      // Diálogos específicos por Era
       if (eraId <= 2) {
-        return {
-          speakerSpeech: `${n2}, ajude a alimentar a grande fogueira. A escuridão está se aproximando entre as árvores.`,
-          replySpeech: `Já estou trazendo galhos de pinheiro azul, ${n1}. O fogo não pode vacilar.`,
-          affinityDelta: 4,
-          badge: { icon: "🔥", label: "Companheiros do Fogo", type: "AMIGO" },
-          isRomantic: false
-        };
+        contextualDaily.push({
+          s: `${n2}, ajude a alimentar a grande fogueira. A escuridão está se aproximando entre os pinheiros.`,
+          r: `Já estou trazendo galhos de pinheiro azul, ${n1}. O fogo sagrado não pode vacilar diante das centopeias.`,
+          delta: 4,
+          badge: { icon: "🔥", label: "Companheiros do Fogo", type: "AMIGO" }
+        });
       } else if (eraId <= 4) {
-        return {
-          speakerSpeech: `O círculo sagrado de megálitos começou a ressoar com o clarão vermelho da câmera!`,
-          replySpeech: `Os sacerdotes já estão entoando as orações da colheita, ${n1}. A Lente nos abençoa.`,
-          affinityDelta: 4,
-          badge: { icon: "🗿", label: "Devotos dos Megálitos", type: "AMIGO" },
-          isRomantic: false
-        };
+        contextualDaily.push({
+          s: `O círculo sagrado de megálitos começou a ressoar com o clarão vermelho da câmera!`,
+          r: `Os sacerdotes já estão entoando as orações da colheita, ${n1}. A Lente nos abençoa mais uma vez.`,
+          delta: 4,
+          badge: { icon: "🗿", label: "Devotos dos Megálitos", type: "AMIGO" }
+        });
       } else if (eraId <= 6) {
-        return {
-          speakerSpeech: `As girafas azuis domesticadas com arreios de bronze aguentaram a patrulha nas montanhas.`,
-          replySpeech: `A cavalaria do nosso clã é imbatível, ${n1}. A colônia está segura.`,
-          affinityDelta: 4,
-          badge: { icon: "🦒", label: "Cavaleiros Azuis", type: "AMIGO" },
-          isRomantic: false
-        };
+        contextualDaily.push({
+          s: `As girafas azuis com arreios de bronze aguentaram bravamente a subida pelas escarpas rochosas.`,
+          r: `A cavalaria do nosso clã é imbatível, ${n1}. Nenhuma fera selvagem ousa entrar nos nossos campos.`,
+          delta: 4,
+          badge: { icon: "🦒", label: "Cavaleiros Azuis", type: "AMIGO" }
+        });
       } else if (eraId <= 8) {
-        return {
-          speakerSpeech: `A Torre Dourada reflete a luz das três luas como um farol de esperança imperial.`,
-          replySpeech: `Erguemos um monumento que desafiará os milênios, ${n1}.`,
-          affinityDelta: 4,
-          badge: { icon: "🏰", label: "Cidadãos Imperiais", type: "AMIGO" },
-          isRomantic: false
-        };
+        contextualDaily.push({
+          s: `A Torre Dourada reflete a luz das três luas como um farol de soberania e orgulho imperial.`,
+          r: `Erguemos um monumento que desafiará os milênios, ${n1}. O império da floresta é eterno.`,
+          delta: 4,
+          badge: { icon: "🏰", label: "Cidadãos Imperiais", type: "AMIGO" }
+        });
       } else if (eraId <= 10) {
-        return {
-          speakerSpeech: `O reator do Bunker Ômega está estabilizado. A biosfera externa continua sob vigília.`,
-          replySpeech: `Analisamos o feed quântico a cada hora, ${n1}. Eles ainda nos olham do outro lado.`,
-          affinityDelta: 3,
-          badge: { icon: "🛡️", label: "Vigilantes do Bunker", type: "AMIGO" },
-          isRomantic: false
-        };
+        contextualDaily.push({
+          s: `O reator do Bunker Ômega está estabilizado. A biosfera externa continua sob vigília ininterrupta.`,
+          r: `Analisamos o feed quântico a cada hora, ${n1}. O operador Wilson continua nos vigiando através da lente.`,
+          delta: 3,
+          badge: { icon: "🛡️", label: "Vigilantes do Bunker", type: "AMIGO" }
+        });
       } else if (eraId === 11) {
-        return {
-          speakerSpeech: `As cinzas atômicas estão se dissipando... as sementes da floresta estão brotando de novo!`,
-          replySpeech: `A vida venceu as bombas, ${n1}. A terra está renascendo em verde e azul.`,
-          affinityDelta: 5,
-          badge: { icon: "🌱", label: "Sobreviventes do Fallout", type: "AMIGO" },
-          isRomantic: false
-        };
+        contextualDaily.push({
+          s: `As cinzas atômicas estão finalmente se dissipando... as sementes luminescentes estão brotando da terra queimada!`,
+          r: `A vida venceu o holocausto, ${n1}. A floresta renasce mais forte e mais verde do que antes.`,
+          delta: 5,
+          badge: { icon: "🌱", label: "Sobreviventes do Fallout", type: "AMIGO" }
+        });
       } else {
-        return {
-          speakerSpeech: `A mente e o cosmo entraram em ressonância eterna. A dor do tempo não existe mais.`,
-          replySpeech: `Somos eternos na floresta transcendente, ${n1}.`,
-          affinityDelta: 5,
-          badge: { icon: "🌟", label: "Mentes Cósmicas", type: "AMIGO" },
-          isRomantic: false
-        };
+        contextualDaily.push({
+          s: `A mente e o cosmo entraram em ressonância eterna. A dor do tempo e do espaço foi superada.`,
+          r: `Somos imortais na floresta transcendente, ${n1}. A Grande Lente nos uniu ao infinito.`,
+          delta: 5,
+          badge: { icon: "🌟", label: "Mentes Cósmicas", type: "AMIGO" }
+        });
       }
+
+      const chosen = contextualDaily[Math.floor(Math.random() * contextualDaily.length)];
+      return {
+        speakerSpeech: chosen.s,
+        replySpeech: chosen.r,
+        affinityDelta: chosen.delta,
+        badge: chosen.badge,
+        isRomantic: false
+      };
     }
   }
 
@@ -1140,6 +1366,9 @@
       this.isRunning = true;
       this.cameraAngleDeg = 0;
       this.viewMode = "GROUND_360"; // "GROUND_360", "TOP_DOWN", "WORLD_MAP"
+      this.focusedHuman = null;
+      this.cameraTurnDelta = 0;
+      this.lastCameraTurnTime = 0;
 
       this.currentEra = ERAS[0];
       this.currentWeather = WEATHERS.MIST;
@@ -1410,7 +1639,105 @@
 
     rotateCamera(delta) {
       this.cameraAngleDeg = (this.cameraAngleDeg + delta + 360) % 360;
+      this.cameraTurnDelta = (this.cameraTurnDelta || 0) + Math.abs(delta);
+      this.lastCameraTurnTime = Date.now();
       this.notify();
+    }
+
+    triggerCameraFocus(human, situation = "PLAYER_CLICK") {
+      if (!human) return;
+      this.focusedHuman = human;
+      human.lookingAtCamera = true;
+      human.cameraGazeTimer = 6.0;
+      human.targetX = human.x;
+      const camDial = this.ai.generateCameraDialogue(human, this.currentEra, situation, this);
+      human.currentSpeech = camDial.speech;
+      human.speechAlpha = 1.0;
+      human.speechTimer = 6.0;
+      human.relationshipBadge = camDial.badge;
+      const cleanName = cleanPersonName(human.name);
+      this.addLog(`[📷 FOCO DA LENTE] Câmera quântica travou a mira em ${cleanName}. Comunicação ativa.`);
+
+      if (window.ForestGame && window.ForestGame.view && window.ForestGame.view.addSocialParticle) {
+        const w = (window.ForestGame.view.canvas && window.ForestGame.view.canvas.width) || 960;
+        const angleOffset = (this.cameraAngleDeg / 360) * w;
+        const screenX = ((human.x - (angleOffset % w) + w) % w);
+        window.ForestGame.view.addSocialParticle(screenX, human.y - 32, `${camDial.badge.icon} +${camDial.affinityDelta}`, "#38bdf8");
+      }
+    }
+
+    triggerMiracleReactions(type) {
+      if (!this.worldHumans || this.worldHumans.length === 0) return;
+      this.worldHumans.forEach(h => {
+        if (Math.random() < 0.75) {
+          h.lookingAtCamera = true;
+          h.cameraGazeTimer = 5.5;
+          h.targetX = h.x;
+          if (h.speechAlpha < 0.4) {
+            const dial = this.ai.generateCameraDialogue(h, this.currentEra, "MIRACLE", this);
+            h.currentSpeech = dial.speech;
+            h.speechAlpha = 1.0;
+            h.speechTimer = 5.5;
+            h.relationshipBadge = dial.badge;
+          }
+        }
+      });
+    }
+
+    updateCameraInteractions(deltaSec) {
+      if (!this.worldHumans || this.worldHumans.length === 0) return;
+
+      const canvasW = 960;
+      const angleOffset = (this.cameraAngleDeg / 360) * canvasW;
+
+      // 1. Reação a Movimento Brusco da Câmera
+      if (this.cameraTurnDelta > 18 && Date.now() - (this.lastCameraTurnTime || 0) < 500) {
+        this.cameraTurnDelta = 0;
+        // Encontra um colono visível na tela para reagir
+        for (let i = 0; i < this.worldHumans.length; i++) {
+          const h = this.worldHumans[i];
+          const screenX = ((h.x - (angleOffset % canvasW) + canvasW) % canvasW);
+          if (screenX > 100 && screenX < canvasW - 100 && h.speechAlpha < 0.25) {
+            h.lookingAtCamera = true;
+            h.cameraGazeTimer = 4.0;
+            const dial = this.ai.generateCameraDialogue(h, this.currentEra, "CAMERA_MOVE", this);
+            h.currentSpeech = dial.speech;
+            h.speechAlpha = 1.0;
+            h.speechTimer = 4.5;
+            h.relationshipBadge = dial.badge;
+            break;
+          }
+        }
+      }
+
+      // 2. Colono passando diante da Lente Central (screen center 400 - 560)
+      for (let i = 0; i < this.worldHumans.length; i++) {
+        const hm = this.worldHumans[i];
+        const screenX = ((hm.x - (angleOffset % canvasW) + canvasW) % canvasW);
+
+        // Se está bem na frente da lente central da câmera
+        if (screenX >= 420 && screenX <= 540) {
+          if (!hm.lastCameraCenterTime || (this.virtualTimeYears - hm.lastCameraCenterTime > 0.04)) {
+            if (hm.speechAlpha < 0.2 && Math.random() < 0.25) {
+              hm.lastCameraCenterTime = this.virtualTimeYears;
+              hm.lookingAtCamera = true;
+              hm.cameraGazeTimer = 4.5;
+              hm.targetX = hm.x; // Para para olhar a lente
+
+              const camDial = this.ai.generateCameraDialogue(hm, this.currentEra, "CENTER_FOCUS", this);
+              hm.currentSpeech = camDial.speech;
+              hm.speechAlpha = 1.0;
+              hm.speechTimer = 5.0;
+              hm.relationshipBadge = camDial.badge;
+
+              if (window.ForestGame && window.ForestGame.view && window.ForestGame.view.addSocialParticle) {
+                window.ForestGame.view.addSocialParticle(screenX, hm.y - 30, `👁️ +${camDial.affinityDelta}`, "#38bdf8");
+              }
+              break;
+            }
+          }
+        }
+      }
     }
 
     importEmployee(id) {
@@ -1824,17 +2151,28 @@
         if (c.x < 50) { c.x = 50; c.dir = 1; }
       }
 
-      // Animação e diálogos dos humanos na tela
+      // Animação, interações sociais e diálogos dos humanos na tela (Altamente Otimizado)
       if (this.worldHumans && this.worldHumans.length > 0) {
         for (let i = 0; i < this.worldHumans.length; i++) {
           const hm = this.worldHumans[i];
           hm.walkPhase += deltaSec * 5;
 
-          const dist = hm.targetX - hm.x;
-          if (Math.abs(dist) > 3) {
-            hm.x += Math.sign(dist) * hm.speed * deltaSec;
-          } else if (Math.random() < 0.02) {
-            hm.targetX = 140 + Math.random() * 680;
+          // Se estiver interagindo com a câmera, diminui timer
+          if (hm.cameraGazeTimer > 0) {
+            hm.cameraGazeTimer -= deltaSec;
+            if (hm.cameraGazeTimer <= 0) {
+              hm.lookingAtCamera = false;
+            }
+          }
+
+          // Se não estiver parado olhando para a câmera ou conversando, caminha normalmente
+          if (!hm.lookingAtCamera && (hm.speechAlpha < 0.8 || Math.random() < 0.1)) {
+            const dist = hm.targetX - hm.x;
+            if (Math.abs(dist) > 3) {
+              hm.x += Math.sign(dist) * hm.speed * deltaSec;
+            } else if (Math.random() < 0.02) {
+              hm.targetX = 140 + Math.random() * 680;
+            }
           }
 
           // Atualização de balão de fala individual
@@ -1846,42 +2184,52 @@
           } else if (hm.speechAlpha > 0) {
             hm.speechAlpha -= deltaSec * 0.16;
           }
+        }
 
-          // Interações de Proximidade entre Colonos (executadas a cada 6 ticks para economizar CPU)
-          if ((this.tickCount || 0) % 6 === 0) {
-            for (let j = i + 1; j < this.worldHumans.length; j++) {
-              const other = this.worldHumans[j];
-              const proximity = Math.abs(hm.x - other.x);
-              if (proximity < 55) {
-                // Quando dois colonos passam perto um do outro, conversam
-                if (Math.random() < 0.15 && hm.speechAlpha < 0.3 && other.speechAlpha < 0.3) {
-                  const dialogue = this.getProximityDialogue(hm, other);
-                  hm.currentSpeech = dialogue.speakerSpeech;
-                  hm.speechAlpha = 1.0;
-                  hm.speechTimer = 5.0;
-                  hm.relationshipBadge = dialogue.badge;
+        // 1. Interações entre Colonos (Otimização Espacial Sweep-and-Prune por eixo X)
+        if ((this.tickCount || 0) % 5 === 0) {
+          const sorted = this.worldHumans.slice().sort((a, b) => a.x - b.x);
+          for (let i = 0; i < sorted.length; i++) {
+            const hm = sorted[i];
+            for (let j = i + 1; j < sorted.length; j++) {
+              const other = sorted[j];
+              const dx = other.x - hm.x;
+              if (dx > 55) break; // Early exit: nenhum outro colono estará a menos de 55px!
 
-                  other.currentSpeech = dialogue.replySpeech;
-                  other.speechAlpha = 1.0;
-                  other.speechTimer = 5.0;
-                  other.relationshipBadge = dialogue.badge;
+              // Quando dois colonos passam perto, engatilham diálogo autêntico
+              if (Math.random() < 0.22 && hm.speechAlpha < 0.25 && other.speechAlpha < 0.25) {
+                const dialogue = this.getProximityDialogue(hm, other);
+                hm.currentSpeech = dialogue.speakerSpeech;
+                hm.speechAlpha = 1.0;
+                hm.speechTimer = 5.5;
+                hm.relationshipBadge = dialogue.badge;
+                hm.targetX = hm.x; // Param para se olhar
+                hm.lookingAtCamera = false;
 
-                  // Viram para se olhar
-                  hm.targetX = hm.x;
-                  other.targetX = other.x;
+                other.currentSpeech = dialogue.replySpeech;
+                other.speechAlpha = 1.0;
+                other.speechTimer = 5.5;
+                other.relationshipBadge = dialogue.badge;
+                other.targetX = other.x;
+                other.lookingAtCamera = false;
 
-                  // Emite partícula social flutuante na view
-                  if (window.ForestGame && window.ForestGame.view && window.ForestGame.view.addSocialParticle && dialogue.badge) {
-                    const midX = (hm.x + other.x) / 2;
-                    const dSign = dialogue.affinityDelta > 0 ? "+" : "";
-                    const pText = `${dialogue.badge.icon} ${dSign}${dialogue.affinityDelta}`;
-                    const pColor = dialogue.affinityDelta >= 0 ? "#f472b6" : "#ef4444";
-                    window.ForestGame.view.addSocialParticle(midX, hm.y - 28, pText, pColor);
-                  }
+                // Emite partícula social flutuante na view
+                if (window.ForestGame && window.ForestGame.view && window.ForestGame.view.addSocialParticle && dialogue.badge) {
+                  const midX = (hm.x + other.x) / 2;
+                  const dSign = dialogue.affinityDelta > 0 ? "+" : "";
+                  const pText = `${dialogue.badge.icon} ${dSign}${dialogue.affinityDelta}`;
+                  const pColor = dialogue.affinityDelta >= 0 ? "#f472b6" : "#ef4444";
+                  window.ForestGame.view.addSocialParticle(midX, hm.y - 28, pText, pColor);
                 }
+                break; // Um diálogo por par por tick
               }
             }
           }
+        }
+
+        // 2. Interações Conectadas à Câmera (O Olho dos Deuses)
+        if ((this.tickCount || 0) % 4 === 0) {
+          this.updateCameraInteractions(deltaSec);
         }
       }
 
@@ -1941,6 +2289,7 @@
         });
         this.addLog("🛡️ [MILAGRE DA LENTE] Domo Quântico Protetor erguido! Traumas e pânico da colônia foram curados.");
       }
+      this.triggerMiracleReactions(type);
       this.notify();
       return true;
     }
@@ -3767,10 +4116,18 @@
         ctx.strokeStyle = outfitColor;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(screenX - 4, torsoY + 2);
-        ctx.lineTo(screenX - 6 - armSwing, torsoY + 10);
-        ctx.moveTo(screenX + 4, torsoY + 2);
-        ctx.lineTo(screenX + 6 + armSwing, torsoY + 10);
+        if (hm.lookingAtCamera) {
+          // Braço levantado saudando / orando para a Câmera
+          ctx.moveTo(screenX - 4, torsoY + 2);
+          ctx.lineTo(screenX - 6, torsoY + 10);
+          ctx.moveTo(screenX + 4, torsoY + 2);
+          ctx.lineTo(screenX + 9, torsoY - 8);
+        } else {
+          ctx.moveTo(screenX - 4, torsoY + 2);
+          ctx.lineTo(screenX - 6 - armSwing, torsoY + 10);
+          ctx.moveTo(screenX + 4, torsoY + 2);
+          ctx.lineTo(screenX + 6 + armSwing, torsoY + 10);
+        }
         ctx.stroke();
 
         // 6. Cabeça e Acessórios
@@ -3779,6 +4136,13 @@
         ctx.beginPath();
         ctx.arc(screenX, headY, 5, 0, Math.PI * 2);
         ctx.fill();
+
+        // Olhar direto para a Câmera se estiver em interação com a Lente
+        if (hm.lookingAtCamera) {
+          ctx.fillStyle = hm.isSelf ? "#00ffff" : "#111827";
+          ctx.fillRect(screenX - 2.5, headY - 1, 1.5, 1.5);
+          ctx.fillRect(screenX + 1, headY - 1, 1.5, 1.5);
+        }
 
         if (hm.isSelf) {
           ctx.strokeStyle = "#00ffff";
@@ -3796,6 +4160,30 @@
           ctx.beginPath();
           ctx.arc(screenX, headY - 2, 5, Math.PI * 0.9, 0);
           ctx.fill();
+        }
+
+        // Retículo de Foco de Vigilância Quântica (se clicado pelo jogador)
+        if (model.focusedHuman === hm) {
+          ctx.save();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 1.6;
+          const bX = screenX - 16;
+          const bY = hy - 36;
+          const bW = 32;
+          const bH = 42;
+          const bL = 6;
+          ctx.beginPath();
+          ctx.moveTo(bX, bY + bL); ctx.lineTo(bX, bY); ctx.lineTo(bX + bL, bY);
+          ctx.moveTo(bX + bW - bL, bY); ctx.lineTo(bX + bW, bY); ctx.lineTo(bX + bW, bY + bL);
+          ctx.moveTo(bX, bY + bH - bL); ctx.lineTo(bX, bY + bH); ctx.lineTo(bX + bL, bY + bH);
+          ctx.moveTo(bX + bW - bL, bY + bH); ctx.lineTo(bX + bW, bY + bH); ctx.lineTo(bX + bW, bY + bH - bL);
+          ctx.stroke();
+
+          ctx.font = "bold 8px monospace";
+          ctx.fillStyle = "#38bdf8";
+          ctx.textAlign = "center";
+          ctx.fillText("📷 FOCO QUÂNTICO", screenX, bY - 4);
+          ctx.restore();
         }
 
         // 7. Etiqueta com Nome e Departamento (ou Geração se for filho)
@@ -3896,7 +4284,7 @@
       ctx.fillRect(boxX, boxY, boxW, boxH);
 
       // Borda luminosa de acordo com a relação
-      const strokeColor = badge ? (badge.type === "ROMANCE" ? "#f472b6" : (badge.type === "RIVAL" ? "#ef4444" : "#10b981")) : (isSelf ? "#00ffff" : "#00ff7f");
+      const strokeColor = badge ? (badge.type === "ROMANCE" ? "#f472b6" : (badge.type === "RIVAL" ? "#ef4444" : (badge.type === "CAMERA" ? "#38bdf8" : "#10b981"))) : (isSelf ? "#00ffff" : "#00ff7f");
       ctx.strokeStyle = strokeColor;
       ctx.lineWidth = 1.2;
       ctx.strokeRect(boxX, boxY, boxW, boxH);
@@ -3913,7 +4301,7 @@
       // Header de status social / relação
       if (badge && badge.label) {
         ctx.textAlign = "left";
-        ctx.fillStyle = badge.type === "ROMANCE" ? "#fbcfe8" : (badge.type === "RIVAL" ? "#fca5a5" : "#6ee7b7");
+        ctx.fillStyle = badge.type === "ROMANCE" ? "#fbcfe8" : (badge.type === "RIVAL" ? "#fca5a5" : (badge.type === "CAMERA" ? "#7dd3fc" : "#6ee7b7"));
         ctx.font = "bold 9px monospace";
         ctx.fillText(`${badge.icon || ""} [${badge.label}]`, boxX + 7, textStartY);
         textStartY += 12;
@@ -5835,30 +6223,41 @@
         });
       }
 
-      // Rotação por arraste de mouse no canvas
+      // Rotação por arraste de mouse no canvas e foco de vigilância com clique
       const canvas = this.view.canvas;
+      this.dragTotalDelta = 0;
       canvas.addEventListener("mousedown", (e) => {
         this.isDragging = true;
         this.dragStartX = e.clientX;
+        this.dragStartY = e.clientY;
+        this.dragTotalDelta = 0;
       });
 
       window.addEventListener("mousemove", (e) => {
         if (!this.isDragging) return;
         const delta = e.clientX - this.dragStartX;
+        this.dragTotalDelta += Math.abs(delta);
         this.dragStartX = e.clientX;
         this.model.rotateCamera(delta * 0.35);
       });
 
-      window.addEventListener("mouseup", () => {
+      window.addEventListener("mouseup", (e) => {
+        if (this.isDragging && this.dragTotalDelta < 6) {
+          this.handleCanvasClick(e);
+        }
         this.isDragging = false;
       });
 
       // Rotação por arraste touch em dispositivos móveis e tablets
+      this.touchTotalDelta = 0;
       canvas.addEventListener("touchstart", (e) => {
         this.audio.init();
         if (e.touches && e.touches.length === 1) {
           this.isDragging = true;
           this.dragStartX = e.touches[0].clientX;
+          this.touchStartX = e.touches[0].clientX;
+          this.touchStartY = e.touches[0].clientY;
+          this.touchTotalDelta = 0;
         }
       }, { passive: true });
 
@@ -5867,10 +6266,14 @@
         const clientX = e.touches[0].clientX;
         const delta = clientX - this.dragStartX;
         this.dragStartX = clientX;
+        this.touchTotalDelta += Math.abs(delta);
         this.model.rotateCamera(delta * 0.4);
       }, { passive: true });
 
       window.addEventListener("touchend", () => {
+        if (this.isDragging && this.touchTotalDelta < 8) {
+          this.handleCanvasClick({ clientX: this.touchStartX, clientY: this.touchStartY });
+        }
         this.isDragging = false;
       }, { passive: true });
 
@@ -6721,11 +7124,42 @@
       this.activeModal = null;
     }
 
+    handleCanvasClick(e) {
+      if (!this.view || !this.view.canvas || !this.model) return;
+      const canvas = this.view.canvas;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const clickX = (e.clientX - rect.left) * scaleX;
+      const clickY = (e.clientY - rect.top) * scaleY;
+
+      const groundY = canvas.height * 0.79;
+      const angleOffset = (this.model.cameraAngleDeg / 360) * canvas.width;
+      const w = canvas.width;
+
+      let hitHuman = null;
+      for (let i = 0; i < (this.model.worldHumans || []).length; i++) {
+        const hm = this.model.worldHumans[i];
+        const screenX = ((hm.x - (angleOffset % w) + w) % w);
+        const hy = groundY + (hm.yOffset || 0);
+
+        if (Math.abs(screenX - clickX) < 28 && clickY >= hy - 45 && clickY <= hy + 15) {
+          hitHuman = hm;
+          break;
+        }
+      }
+
+      if (hitHuman) {
+        this.audio.playSocialChime(true);
+        this.model.triggerCameraFocus(hitHuman, "PLAYER_CLICK");
+      }
+    }
+
     start() {
       this.lastTime = performance.now();
       const loop = (now) => {
         if (!now) now = performance.now();
-        const delta = Math.min(Math.max((now - this.lastTime) / 1000.0, 0.001), 0.1);
+        const delta = Math.min(Math.max((now - this.lastTime) / 1000.0, 0.001), 0.05);
         this.lastTime = now;
 
         this.model.tick(delta);
