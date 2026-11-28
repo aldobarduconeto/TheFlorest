@@ -96,6 +96,11 @@ jobs:
       - name: Instalar Dependências
         run: npm install
 
+      - name: Preparar Diretório Web para o Capacitor
+        run: |
+          mkdir -p www
+          cp -r index.html css js assets game.json icon.png www/
+
       - name: Inicializar e Sincronizar Capacitor Android
         run: |
           npx cap add android || true

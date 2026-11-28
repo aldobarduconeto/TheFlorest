@@ -1,8 +1,7 @@
 {
   "appId": "com.avid.theflorest",
   "appName": "A FLORESTA.EXE",
-  "webDir": ".",
-  "bundledWebRuntime": false,
+  "webDir": "www",
   "server": {
     "androidScheme": "https"
   },
